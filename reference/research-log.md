@@ -6758,7 +6758,8 @@ R&D % = R&D ÷ revenue.
 - "Peak Microscaling Four-bit Precision Matrix (MXFP4) Performance 10.1 PFLOPs"; OCP-FP8 "5 PFLOPs", and "with Structured Sparsity" "10.1 PFLOPs"; bfloat16 "2.5 PFLOPs", and "5 PFLOPs" with structured sparsity; FP64 "78.6 TFLOPs".
 - "Transistor Count 185 Billion"; "Typical Board Power (TBP) 1400W"; "Last Level Cache (LLC) 256 MB"; "GPU Form Factor OAM Module"; "Bus Type PCIe® 5.0 x16"; "Infinity Fabric™ Links 7"; "Peak Infinity Fabric™ Link Bandwidth 144 GB/s".
 - **Derived (ours):** dense OCP-FP8 over bandwidth, 5 PFLOP/s ÷ 8 TB/s = 625 FLOP/byte. The page lists structured sparsity as exactly twice the dense rate.
-- **Source:** [AMD Instinct MI355X](https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html). Checked Nov 2026.
+- **Link direction (read 2 Dec 2026, AMD CDNA 4 architecture whitepaper):** "The AMD CDNA 4 architecture comprises 8 AMD Infinity Fabric™ links that are 16-bits wide and fully bi-directional for inter-package communication within a single server node"; they "run up to 36Gbps for a total link bandwidth of 72GB/s in each direction". The platform table gives "7x16 AMD Infinity Fabric™ Links" for scale-up and a "P2P RING PEAK AGGREGATE I/O BANDWIDTH" of "1,008 GB/S (8 GPUs)"; the system is "a fully connected 8-GPU system". **Derived (ours):** 16 bits × 36 Gb/s = 72 GB/s each way, so the product page's 144 GB/s per link and 7 × 144 = 1,008 GB/s count both directions, the same convention as NVLink's 1.8 TB/s [Established].
+- **Source:** [AMD Instinct MI355X](https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html), checked Nov 2026; [AMD CDNA 4 architecture whitepaper](https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/white-papers/amd-cdna-4-architecture-whitepaper.pdf), read Dec 2026.
 
 ## R-693 · Google Ironwood TPU (Course 27)
 
@@ -6771,7 +6772,9 @@ R&D % = R&D ÷ revenue.
 - "Ironwood offers 192 GB per chip, 6x that of Trillium"; HBM bandwidth "7.37 TB/s per chip, 4.5x of Trillium's"; ICI bandwidth "increased to 1.2 TBps bidirectional, 1.5x of Trillium's"; "Ironwood perf/watt is 2x relative to Trillium".
 - "It scales up to 9,216 liquid cooled chips linked with breakthrough Inter-Chip Interconnect (ICI) networking spanning nearly 10 MW."
 - **Derived (ours):** 9,216 × 4,614 TFLOP/s = 42.5 EFLOP/s (FP8 peak), matching the stated total. About 10 MW ÷ 9,216 = 1.09 kW per chip, all-in. 42.5/1.7 = 25. El Capitan's TOP500 figure is HPL, a double-precision benchmark (R-038), so the comparison sets FP8 peak against FP64.
-- **Source:** [Google blog, 9 Apr 2025](https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/ironwood-tpu-age-of-inference/). Checked Nov 2026.
+- **Topology (read 2 Dec 2026, Google Cloud's TPU7x documentation, last updated 18 Nov 2026):** "Slices of 64 or more chips are made up of one or more 4x4x4 "cubes" of chips connected in a 3D torus interconnect topology. A TPU7x Pod scales up to 9,216 chips (144 cubes). Each of the six ICI links on a TPU7x chip provides 200 GBps of bidirectional bandwidth (400 GBps per axis and 1,200 GBps of total bidirectional ICI bandwidth per chip)". The TPU architecture page adds that for TPU v4, v5p and TPU7x "the boundary links of each 4x4x4 cube are connected through optical links and reconfigurable optical circuit switches (OCS) into a 3D torus or twisted 3D torus topology" [Established].
+- **Availability:** offered as a Google Cloud product (TPU7x, with documented VM shapes and slice topologies). No source read here shows Ironwood sold as hardware outside Google's cloud [Established for the cloud offering; the absence of merchant sales is "not found", not a confirmed fact].
+- **Source:** [Google blog, 9 Apr 2025](https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/ironwood-tpu-age-of-inference/), checked Nov 2026; [Cloud TPU7x documentation](https://cloud.google.com/tpu/docs/tpu7x) and [TPU architecture](https://cloud.google.com/tpu/docs/system-architecture-tpu-vm), read Dec 2026.
 
 ## R-694 · Llama 3 405B training: compute, utilization and interruptions (Course 27)
 

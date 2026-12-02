@@ -184,6 +184,8 @@ v.check("K.rh", H["fp8_dense_pf"] * 1e15 / (H["bw_tbs"] * 1e12))
 for key in ("K.cap", "C.mi355cap"):
     v.check(key, m["hbm_gb"] / pg["hbm_gb"])
 v.check("K.ici", i["ici_tbs"] / c.NVLINK5_TBS)
+v.check("K.mir", m["if_links"] * m["if_link_gbs"] / 1000 / c.NVLINK5_TBS)  # both directions, as NVLink [R-692]
+v.assert_true("MI355X link: 16 bits x 36 Gb/s = 72 GB/s each way, 144 GB/s both ways", abs(16 * 36 / 8 * 2 - m["if_link_gbs"]) < 1e-9)
 v.check("K.fitr", R["hbm_tb"] * 1e12 / 0.5 / 1e12)
 v.check("K.fitm", 8 * m["hbm_gb"] * 1e9 / 0.5 / 1e12)
 v.check("K.fith", 8 * H["hbm_gb"] * 1e9 / 1.0 / 1e9)

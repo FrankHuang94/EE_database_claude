@@ -15,10 +15,11 @@
 - Each GPU's bandwidth comes from 18 NVLinks of 100 GB/s each [R-521].
 - The domain sits inside one liquid-cooled rack [R-690].
 
-**Google's choice: a much larger domain at lower per-chip bandwidth.** (The logged source does not describe the ICI topology.)
+**Google's choice: a much larger domain at lower per-chip bandwidth, wired as a torus.**
 
 - Ironwood scales "up to 9,216 liquid cooled chips linked with breakthrough Inter-Chip Interconnect (ICI) networking", at "1.2 TBps bidirectional" per chip [R-693].
 - The pod spans "nearly 10 MW" [R-693].
+- Each chip has six ICI links of "200 GBps of bidirectional bandwidth"; chips form 4×4×4 cubes "connected in a 3D torus interconnect topology", and cubes are joined through "reconfigurable optical circuit switches (OCS)" (Google Cloud documentation) [R-693].
 
 **[Established as manufacturer specifications.]**
 

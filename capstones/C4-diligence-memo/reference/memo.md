@@ -24,7 +24,7 @@ This is the reference solution to [Capstone C4](../README.md). The arithmetic is
 2. **The chip is not the differentiator. The 72-GPU NVLink domain, sold as merchant hardware, is, but it is not unique.**
    - Per GPU, AMD's MI355X matches the bandwidth (8 TB/s) and the dense FP8 and FP4 rates, and has **1.55×** the memory.
    - Each NVL72 GPU has 900 GB/s each way of NVLink, **18×** a 400 Gb/s network port (50 GB/s each way; one port per GPU is our assumption).
-   - Google's Ironwood links 9,216 chips at 0.67× NVLink's per-chip bandwidth, so domain size alone is not a moat. How each topology serves a given collective, and who can buy the capacity, are open diligence questions (§4).
+   - Google's Ironwood links 9,216 chips at 0.67× NVLink's per-chip bandwidth, so domain size alone is not a moat. Its domain is a 3D torus offered as a Google Cloud service; how each topology serves a given collective is an open diligence question (§4).
 3. **The specification table needs care.** Its FP8 and BF16 rows are sparse figures, printed as single numbers next to an NVFP4 row that shows both. Read as dense, they overstate compute **2×**.
 4. **Most of the risk is in the facility and the supply chain, not in the silicon.**
    - **Power and cooling.** A rack draws 120 to 132 kW and needs liquid cooling, with up to 192 kW provisioned.
@@ -145,7 +145,7 @@ For context, Meta's Llama 3 405B training on up to 16,384 H100s reached 38–43%
 | Dense FP8 | 5 PFLOPS | 5 PFLOPS | 4.614 PFLOPS (peak FP8) |
 | Dense 4-bit | 10 PFLOPS (NVFP4) | 10.1 PFLOPS (MXFP4; no sparse figure listed) | — |
 | Power | up to 1,200 W (GPU) | 1,400 W (typical board power) | about 1.09 kW all-in (pod ÷ chips) |
-| Scale-up domain | 72 GPUs, 1.8 TB/s each (both directions) | 7 links of 144 GB/s, **1,008** GB/s in all (direction convention not stated) | 9,216 chips, 1.2 TB/s ICI each (both directions) |
+| Scale-up domain | 72 GPUs, 1.8 TB/s each (both directions) | 7 links of 144 GB/s, **1,008** GB/s in all (both directions; 72 GB/s each way per link) | 9,216 chips, 1.2 TB/s ICI each (both directions) |
 | FP8 FLOPs per byte of HBM | **625** | **625** | **626** |
 
 Sources: [R-460], [R-690], [R-692], [R-693] **[Established as manufacturer specifications; power definitions differ, so the power row is not like-for-like]**.
@@ -155,14 +155,14 @@ Sources: [R-460], [R-690], [R-692], [R-693] **[Established as manufacturer speci
 1. **The chips have converged.** Compute per byte of bandwidth is essentially identical across all three, and H100 sat at **597**. These are balanced designs aimed at the same workloads. The MI355X carries **1.55×** the memory per GPU, which matters for KV-cache-heavy serving.
 2. **Domain size and bandwidth differentiate.**
    - **NVL72:** a 72-GPU domain at 1.8 TB/s per GPU.
-   - **MI355X:** seven links, consistent with an eight-GPU fully connected server (our inference from the link count).
+   - **MI355X:** seven links per GPU in AMD's fully connected eight-GPU node [R-692], **0.56** times a GB200 GPU's NVLink bandwidth on the same both-directions convention.
    - **Ironwood:** a much larger ICI domain of 9,216 chips, at **0.67** times NVLink's per-chip bandwidth (both figures bidirectional).
 
    So a large domain alone is not unique to NVIDIA. Three questions the logged sources do not settle decide how much it is worth:
 
-   - **Topology.** NVLink is switched all-to-all within the rack [R-521]; the logged Ironwood source does not describe the ICI topology [R-693]. How many hops a collective takes, and what bisection bandwidth it sees, decide how much of each chip's link bandwidth a given parallelism can use.
-   - **Availability.** NVL72 racks are sold by several system makers [R-098]; whether Ironwood capacity is offered outside Google's own cloud is not established here.
-   - **Direction convention.** R-692 does not say whether the MI355X's 144 GB/s per link counts one direction or both, so its scale-up figure may be off by 2×.
+   - **Topology.** NVLink is switched all-to-all within the rack [R-521], so any GPU is one switch hop from any other. Ironwood's chips have six ICI links of 200 GB/s each (both directions), two per axis, wired as 4×4×4 cubes joined through optical circuit switches into a 3D torus [R-693]. A collective across a large torus slice crosses many hops and sees a bisection that grows only with the slice's cross-section, so how many hops a collective takes, and what bisection bandwidth it sees, decide how much of each chip's link bandwidth a given parallelism can use.
+   - **Availability.** NVL72 racks are sold by several system makers [R-098]. Ironwood is offered as a Google Cloud service (TPU7x); no source read here shows it sold as hardware outside Google's cloud [R-693].
+   - **Direction convention.** AMD's architecture whitepaper gives 72 GB/s in each direction per link, so the 144 GB/s and 1,008 GB/s figures count both directions, the same convention as NVLink's 1.8 TB/s [R-692].
 3. **Capacity in one domain decides what fits.** At 4-bit, 13.4 TB holds the weights of a model of about **26.8** trillion parameters, before the KV cache. An eight-GPU MI355X server holds **4.61** trillion, and an eight-GPU H100 server holds **640** billion at FP8.
 
 **Software.** NVIDIA's CUDA stack and its libraries are the incumbent ecosystem. This memo has no logged metric for its advantage, so it is scored on judgment (§7) with a wide uncertainty ($\sigma$ = 1.0).
@@ -381,6 +381,7 @@ Each question comes with the answer that should reassure (strong) and the one th
 | K.rh | FLOPs per byte, H100 | 597 | FLOP/byte |
 | K.cap | MI355X memory ratio | 1.55 | — |
 | K.ici | Ironwood ICI over NVLink per chip | 0.67 | — |
+| K.mir | MI355X Infinity Fabric over NVLink per GPU | 0.56 | — |
 | K.fitr | parameters held by one rack at 4-bit | 26.8 | trillion |
 | K.fitm | parameters held by eight MI355X at 4-bit | 4.61 | trillion |
 | K.fith | parameters held by eight H100 at FP8 | 640 | billion |
