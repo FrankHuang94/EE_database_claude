@@ -452,7 +452,7 @@ Each scenario is a condensed conversation with an invented company; names and pa
 
 **Units check.** TPP is dimensionless by definition; density per mm². ✓
 
-**Sanity check.** TPP multiplies the operation rate by its bit length (28-02), so a figure quoted at another precision gives the same TPP only if the rate scales in proportion, for example INT4 at exactly twice the INT8 rate. A precision that runs faster than that has a higher TPP. Ask for the rate at every supported precision and let counsel decide which one governs.
+**Sanity check.** TPP multiplies the operation rate by its bit length (28-02), so a figure quoted at another precision gives the same TPP only if the rate scales in proportion, for example INT4 at exactly twice the INT8 rate. A precision that runs faster than that has a higher TPP, and the rule evaluates the highest TPP across the supported bit lengths, using dense rates only [R-659]. Ask for the dense rate at every supported precision; counsel still decides what the classification means for each customer and destination.
 
 ### Example 28-10.19 · Margin and die size (tier B)
 
