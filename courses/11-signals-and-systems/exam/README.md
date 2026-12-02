@@ -64,11 +64,11 @@ $X(s) = (s + 3)/[(s + 1)(s + 2)]$ with ROC σ > −1.
 (b) Evaluate $x(1)$.
 (c) Which other ROCs are possible, and which of the three signals has a Fourier transform?
 
-**9 [B] · Feedback and pole positions.** (11-08)
-A plant $G(s) = K/[s(s + 4)]$ is placed in a unity negative-feedback loop.
-(a) For $K$ = 13, find the closed-loop poles, ω₀ and ζ.
-(b) Find the step overshoot.
-(c) Find the $K$ that gives ζ = 0.7071.
+**9 [B] · Proportional control of a slow plant.** (11-08)
+A plant $G(s) = K/[(s + 1)(s + 5)]$ is placed in a unity negative-feedback loop.
+(a) For $K$ = 20, find the closed-loop poles, ω₀ and ζ.
+(b) For $K$ = 20, use the final-value theorem to find the output's final value for a unit-step input, then find the step overshoot as a percentage of that final value.
+(c) The specification requires a steady-state error of at most 5% for a step. Find the smallest $K$ that meets it and the overshoot it produces. Then find the largest $K$ that gives no overshoot at all, and its steady-state error. What does the conflict say about a loop that only multiplies the error by a gain?
 
 **10 [B] · One formula, three sequences.** (11-09)
 $X(z) = \dfrac{1}{(1 - 0.8z^{-1})(1 + 1.25z^{-1})}$.
@@ -83,11 +83,12 @@ A 1 kHz cosine of amplitude 1 V is sampled at 8 kHz, filtered by $y[n] = \tfrac1
 (c) Find the frequency of the first image and its amplitude relative to the 1 kHz output, in dB.
 (d) With no anti-aliasing filter, a 9 kHz input tone would also be sampled. At what frequency would it come out, and could any DT filter tell it from the 1 kHz tone?
 
-**12 [B] · An AM link.** (11-11)
-A conventional AM transmitter is modulated by a 3 kHz tone at $m$ = 0.6.
-(a) Find the fraction of transmitted power in the sidebands.
-(b) Find the largest envelope-detector time constant that avoids diagonal clipping.
-(c) A receiver with a 10.7 MHz IF and a high-side LO is tuned to 100 MHz. Find its image frequency.
+**12 [B] · An AM link, end to end.** (11-11)
+A conventional AM transmitter radiates 100 W in total while modulated by a 4 kHz tone at $m$ = 0.8.
+(a) Find the carrier power and the power in each sideband.
+(b) A DSB-SC transmitter sends the same two sidebands with no carrier. Find its total power, and say what its receiver must do that an envelope detector does not.
+(c) The AM receiver's envelope detector has $RC$ = 40 µs. Find the largest modulation index it can follow on a 4 kHz tone without diagonal clipping. Does it clip at $m$ = 0.8?
+(d) An FM-band receiver (88–108 MHz) uses a 10.7 MHz IF with a low-side LO. Find the range of LO frequencies and the range of image frequencies, and explain why this IF keeps every image outside the band.
 
 **13 [C] · Derivations.** (11-03, 11-08, 11-09, 11-10)
 (a) Derive the spectrum of an ideally sampled signal, $X_s(f) = f_s\sum_kX(f - kf_s)$, starting from the impulse train's Fourier series.

@@ -110,14 +110,28 @@ v.check("X11.8a", (eps * X8(-1 + eps)).real)
 v.check("X11.8b", (eps * X8(-2 + eps)).real)
 v.check("X11.8c", signal.impulse(([1, 3], [1, 3, 2]), T=np.linspace(0, 1, 1001))[1][-1])
 
-# 9
-p9 = np.roots([1, 4, 13])
+# 9: closed-loop poles from the polynomial; final values and overshoots from simulated step responses
+
+
+def loop9(K):
+    return [K], [1, 6, 5 + K]
+
+
+p9 = np.roots(loop9(20)[1])
 v.check("X11.9a", abs(p9[0]))
 v.check("X11.9b", -p9[0].real / abs(p9[0]))
-_, ys = signal.step(([13], [1, 4, 13]), T=np.linspace(0, 6, 60001))
-v.check("X11.9c", 100 * (ys.max() - 1))
-v.check("X11.9d", brentq(lambda K: -np.roots([1, 4, K])[0].real / abs(np.roots([1, 4, K])[0]) - 1 / math.sqrt(2),
-                         4.5, 30))
+_, ys = signal.step(loop9(20), T=np.linspace(0, 12, 120001))
+v.check("X11.9c", ys[-1])
+v.check("X11.9d", 100 * (ys.max() / ys[-1] - 1))
+K95 = brentq(lambda K: 1 - np.polyval(loop9(K)[0], 0) / np.polyval(loop9(K)[1], 0) - 0.05, 1, 1000)
+v.check("X11.9e", K95)
+_, ys95 = signal.step(loop9(K95), T=np.linspace(0, 12, 120001))
+v.check("X11.9f", 100 * (ys95.max() / ys95[-1] - 1))
+K_crit = brentq(lambda K: 36 - 4 * (5 + K), 0, 100)  # discriminant zero: critically damped
+v.check("X11.9g", K_crit)
+_, ysc = signal.step(loop9(K_crit), T=np.linspace(0, 20, 200001))
+v.assert_true("no overshoot at the critical gain", ysc.max() <= ysc[-1] + 1e-9)
+v.check("X11.9h", 100 * (1 - ysc[-1]))
 
 # 10: residues as numerical limits; the two-sided inverse checked by summing its z-transform on the unit circle
 X10 = lambda zinv: 1 / ((1 - 0.8 * zinv) * (1 + 1.25 * zinv))
@@ -152,33 +166,43 @@ x9 = np.cos(2 * np.pi * 9000 * n11 / fs11)
 v.assert_true("9 kHz and 1 kHz give identical samples", np.allclose(x9, x11))
 v.check("X11.11f", np.argmax(np.abs(np.fft.rfft(x9))) * fs11 / len(n11) / 1e3)
 
-# 12
+# 12: powers from the spectrum of a sampled AM wave; the clipping limit by simulating the detector
 fs12 = 2e6
 t12 = np.arange(int(fs12 * 0.01)) / fs12
-s12 = (1 + 0.6 * np.cos(2 * np.pi * 3e3 * t12)) * np.cos(2 * np.pi * 300e3 * t12)
+m12 = 0.8
+s12 = (1 + m12 * np.cos(2 * np.pi * 4e3 * t12)) * np.cos(2 * np.pi * 300e3 * t12)
 P = np.abs(np.fft.rfft(s12)) ** 2
 f12 = np.fft.rfftfreq(len(t12), 1 / fs12)
-v.check("X11.12a", 100 * P[(np.abs(f12 - 300e3) > 1e3) & (np.abs(f12 - 300e3) < 1e4)].sum() / P.sum())
-m = 0.6
-tt12 = np.arange(int(4e7 * 3 / 3e3)) / 4e7
-env = 1 + m * np.cos(2 * np.pi * 3e3 * tt12)
+carrier = P[np.abs(f12 - 300e3) < 50].sum()
+side = P[(np.abs(f12 - 300e3) > 1e3) & (np.abs(f12 - 300e3) < 1e4)].sum()
+v.check("X11.12a", 100 * carrier / (carrier + side))
+v.check("X11.12b", 100 * side / 2 / (carrier + side))
+v.check("X11.12c", 100 * side / (carrier + side))
+RC12 = 40e-6
+tt12 = np.arange(int(4e7 * 2 / 4e3)) / 4e7
 
 
-def worst(RC):
-    k = math.exp(-1 / (4e7 * RC))
+def clips(m):
+    env = 1 + m * np.cos(2 * np.pi * 4e3 * tt12)
+    k = math.exp(-1 / (4e7 * RC12))
     vv = np.empty_like(env)
     vv[0] = env[0]
     for i in range(1, len(env)):
         vv[i] = max(env[i], vv[i - 1] * k)
-    return np.max(vv - env)
+    return np.max(vv - env) > 1e-7
 
 
-lo, hi = 1e-6, 1e-3
-for _ in range(40):
-    mid = math.sqrt(lo * hi)
-    lo, hi = (mid, hi) if worst(mid) < 1e-7 else (lo, mid)
-v.check("X11.12b", lo * 1e6)
-v.check("X11.12c", 100 + 2 * 10.7)
+lo, hi = 0.1, 0.99
+for _ in range(30):
+    mid = (lo + hi) / 2
+    lo, hi = (lo, mid) if clips(mid) else (mid, hi)
+v.check("X11.12d", lo)
+v.assert_true("the detector clips at m = 0.8", clips(0.8))
+v.check("X11.12e", 88 - 10.7)
+v.check("X11.12f", 108 - 10.7)
+v.check("X11.12g", 88 - 2 * 10.7)
+v.check("X11.12h", 108 - 2 * 10.7)
+v.assert_true("every image lies outside 88-108 MHz", 108 - 2 * 10.7 < 88)
 
 # 14
 r14 = 1 - (2 * math.pi * 0.1 / 250) / 2

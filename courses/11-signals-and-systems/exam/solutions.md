@@ -53,11 +53,11 @@ Exam: [README.md](README.md). Every number below is recomputed by [verify_11_exa
 (b) $x(1) = 2e^{-1} - e^{-2}$ = **0.6004**.
 (c) Also −2 < σ < −1 (two-sided: $-2e^{-t}u(-t) - e^{-2t}u(t)$) and σ < −2 (left-sided). Only the given ROC, σ > −1, contains the $j\omega$ axis, so only the causal signal has a Fourier transform.
 
-## 9 · Feedback and pole positions
+## 9 · Proportional control of a slow plant
 
-(a) $H = K/(s^2 + 4s + K)$; with $K$ = 13 the poles are $-2 \pm j3$; ω₀ = $\sqrt{13}$ = **3.606** rad/s and ζ = $2/\sqrt{13}$ = **0.5547**.
-(b) $e^{-\pi\zeta/\sqrt{1 - \zeta^2}}$ = **12.31**%.
-(c) $\zeta = 2/\sqrt K = 0.7071$ gives $K$ = **8**.
+(a) $H = G/(1 + G) = K/[(s + 1)(s + 5) + K] = K/(s^2 + 6s + 5 + K)$. With $K$ = 20 the denominator is $s^2 + 6s + 25$, so the poles are $-3 \pm j4$, ω₀ = $\sqrt{25}$ = **5.000** rad/s and ζ = $3/5$ = **0.6000**.
+(b) The closed loop is stable, so the final-value theorem applies: $\lim_{s\to0} s\,H(s)/s = H(0) = 20/25$ = **0.8000**. The output settles 20% short of the command. The overshoot, measured from that final value, is $e^{-\pi\zeta/\sqrt{1 - \zeta^2}} = e^{-\pi(0.6)/0.8}$ = **9.478**%.
+(c) The steady-state error is $1 - H(0) = 5/(5 + K)$. It is at most 0.05 when $K \ge$ **95**. Then ω₀ = $\sqrt{100}$ = 10 rad/s and ζ = $3/10$, so the overshoot is $e^{-0.3\pi/\sqrt{0.91}}$ = **37.23**%. No overshoot needs ζ = $3/\sqrt{5 + K} \ge 1$, that is $K \le$ **4**, where the steady-state error is $5/9$ = **55.56**%. A gain alone cannot have both: raising $K$ shrinks the error but also pushes the poles up the line Re $s = -3$, so ω₀ grows while the decay rate stays fixed and ζ falls. Removing the steady-state error without paying in overshoot needs integral action (a pole at the origin in the controller), which is the subject of 15-04 and 15-08.
 
 ## 10 · One formula, three sequences
 
@@ -72,11 +72,12 @@ Exam: [README.md](README.md). Every number below is recomputed by [verify_11_exa
 (c) The hold output contains copies of the DT spectrum at $kf_s \pm 1$ kHz; the first image is at $8 - 1$ = **7** kHz, carrying the same DT amplitude, weighted by $\operatorname{sinc}(7/8)$. Relative to the tone: $\operatorname{sinc}(7/8)/\operatorname{sinc}(1/8) = \frac{\sin(7\pi/8)/(7\pi/8)}{\sin(\pi/8)/(\pi/8)} = \frac17$, since $\sin(7\pi/8) = \sin(\pi/8)$: **−16.90** dB. A smoothing filter is needed.
 (d) $9 - 8$ = **1** kHz: a 9 kHz input produces exactly the same samples as the 1 kHz tone, so it comes out at 1 kHz with the same gain, and no DT filter can separate the two. Only an analog filter before the sampler can.
 
-## 12 · An AM link
+## 12 · An AM link, end to end
 
-(a) $\eta = (0.36/2)/(1 + 0.36/2)$ = **15.25**%.
-(b) $RC \le \sqrt{1 - 0.36}/(0.6 \times 2\pi \times 3000)$ = **70.74** µs.
-(c) $100 + 2 \times 10.7$ = **121.4** MHz.
+(a) For a tone, the total power is $P_c(1 + m^2/2)$, so $P_c = 100/(1 + 0.32)$ = **75.76** W. Each sideband carries $P_cm^2/4$ = **12.12** W.
+(b) The two sidebands alone total **24.24** W, less than a quarter of the AM transmitter's power for the same information. The receiver must regenerate the carrier: multiply by a local oscillator locked to the carrier in frequency and phase (coherent detection). A phase error φ scales the output by cos φ, and a frequency error makes it beat. An envelope detector needs no such reference, which is what the AM carrier pays for.
+(c) Diagonal clipping is avoided when $RC \le \sqrt{1 - m^2}/(m\omega_m)$. Solving for $m$ gives $m \le 1/\sqrt{1 + (\omega_mRC)^2}$. Here $\omega_mRC = 2\pi \times 4000 \times 40\ \mu\text{s} = 1.005$, so the limit is $m$ = **0.7052**. At $m$ = 0.8 the detector clips: during the falling part of each cycle the capacitor cannot discharge as fast as the envelope falls.
+(d) With a low-side LO, $f_{LO} = f_{RF} - 10.7$ MHz: **77.3** to **97.3** MHz. The image lies another IF below the LO, at $f_{RF} - 21.4$ MHz: **66.6** to **86.6** MHz. Every image is 21.4 MHz from its station, and the band is only 20 MHz wide, so no image can fall inside it. Its images are other services' signals, which the front-end filter must reject, but never another FM station.
 
 ## 13 · Derivations (rubric)
 
@@ -120,10 +121,14 @@ Exam: [README.md](README.md). Every number below is recomputed by [verify_11_exa
 | X11.8a | residue at −1 | 2 | — |
 | X11.8b | residue at −2 | −1 | — |
 | X11.8c | x(1) | 0.6004 | — |
-| X11.9a | ω₀ | 3.606 | rad/s |
-| X11.9b | ζ | 0.5547 | — |
-| X11.9c | overshoot | 12.31 | % |
-| X11.9d | K for ζ = 0.7071 | 8 | — |
+| X11.9a | ω₀ at K = 20 | 5.000 | rad/s |
+| X11.9b | ζ at K = 20 | 0.6000 | — |
+| X11.9c | final value of the step response | 0.8000 | — |
+| X11.9d | overshoot at K = 20 | 9.478 | % |
+| X11.9e | smallest K for a 5 % error | 95 | — |
+| X11.9f | overshoot at that K | 37.23 | % |
+| X11.9g | largest K with no overshoot | 4 | — |
+| X11.9h | steady-state error at that K | 55.56 | % |
 | X11.10a | residue A | 0.3902 | — |
 | X11.10b | residue B | 0.6098 | — |
 | X11.10c | x[0] | 0.3902 | — |
@@ -135,9 +140,14 @@ Exam: [README.md](README.md). Every number below is recomputed by [verify_11_exa
 | X11.11d | first image frequency | 7 | kHz |
 | X11.11e | image relative to the tone | −16.90 | dB |
 | X11.11f | output frequency of a 9 kHz input | 1 | kHz |
-| X11.12a | sideband power fraction | 15.25 | % |
-| X11.12b | maximum RC | 70.74 | µs |
-| X11.12c | image frequency | 121.4 | MHz |
+| X11.12a | carrier power | 75.76 | W |
+| X11.12b | power per sideband | 12.12 | W |
+| X11.12c | DSB-SC total power | 24.24 | W |
+| X11.12d | largest m without diagonal clipping, RC = 40 µs | 0.7052 | — |
+| X11.12e | lowest LO frequency | 77.3 | MHz |
+| X11.12f | highest LO frequency | 97.3 | MHz |
+| X11.12g | lowest image frequency | 66.6 | MHz |
+| X11.12h | highest image frequency | 86.6 | MHz |
 | X11.14a | pole radius | 0.99874 | — |
 | X11.14b | time constant | 795 | samples |
 | X11.14c | time constant | 3.18 | s |
