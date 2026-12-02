@@ -295,4 +295,10 @@ xs19, ys19 = corners.real, corners.imag
 v.check("02-01.19d", 0.5 * abs(np.dot(xs19, np.roll(ys19, -1)) - np.dot(ys19, np.roll(xs19, -1))))  # shoelace
 v.check("02-01.19e", 1 / w19)
 
+# discussion answers: start-up transient of the default RC (1 kΩ, 100 nF)
+v.assert_true("default C gives the 32.14° lag quoted in discussion Q1",
+              abs(math.degrees(math.atan(2 * math.pi * 1e3 * 1e3 * 100e-9)) - 32.14) < 0.005)
+v.check("Lab 02-01.Q2", 1e3 * 100e-9 * 1e3)
+v.check("Lab 02-01.Q3", 5 * 1e3 * 100e-9 * 1e3)
+
 v.finish()

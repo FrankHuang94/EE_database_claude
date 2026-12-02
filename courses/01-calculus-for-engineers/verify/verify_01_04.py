@@ -262,4 +262,10 @@ v.check("T 01-04.a", 100 * (1 - 4 * 1.1 / 2.1**2))
 v.check("T 01-04.b", math.sqrt(1 + 25) / math.sqrt(1 + 1))
 v.check("T 01-04.c", (1 + 5) / (1 + 1))
 
+Tlab = lambda n: 20 * n + 800 / n  # noqa: E731  (lab Part 1 repeater delay, ps)
+n_opt = math.sqrt(800 / 20)
+v.check("Lab 01-04.h", 100 * (Tlab(1.1 * n_opt) / Tlab(n_opt) - 1))
+v.check("Lab 01-04.i", 100 * (min(Tlab(6), Tlab(7)) / Tlab(n_opt) - 1))
+v.assert_true("6 is the better integer repeater count", Tlab(6) < Tlab(7))
+
 v.finish()

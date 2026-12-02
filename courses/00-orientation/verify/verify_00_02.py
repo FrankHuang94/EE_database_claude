@@ -146,4 +146,24 @@ p02 = Q(0.5 / 0.2)
 v.check("Lab 00-02.1", p02)
 v.check("Lab 00-02.2", 100 * (1 - (1 - p02) ** 10))
 
+
+def lattice_far(t, rs, t_rise, z0=50.0, td=1e-9, n=400):
+    """Far-end voltage of the open line as a sum of echoes (independent of the ngspice run)."""
+    gs, ts = (rs - z0) / (rs + z0), z0 / (rs + z0)
+    kk = np.arange(n)[:, None]
+    x = np.clip((np.atleast_1d(t)[None, :] - (2 * kk + 1) * td) / t_rise, 0, 1)
+    return (2 * ts * gs ** kk * x).sum(axis=0)
+
+
+tt = np.linspace(0, 110e-9, 220001)
+v.check("Lab 00-02.3", lattice_far(tt, 10.0, 50e-9).max())
+tt = np.linspace(0, 560e-9, 560001)
+v.check("Lab 00-02.4", 100 * (lattice_far(tt, 10.0, 500e-9).max() - 1))
+gs10, ts10 = -2 / 3, 5 / 6
+v.assert_true("echo-timing overshoot formula matches the lattice peak",
+              abs(2 / 50 * 2 * ts10 * abs(gs10) / (1 - gs10) ** 2 - 0.016) < 1e-12)
+lam = 0.7 * 299_792_458 / 5e9
+v.check("Lab 00-02.5", lam * 100)
+v.check("Lab 00-02.6", lam / 10 * 1000)
+
 v.finish()

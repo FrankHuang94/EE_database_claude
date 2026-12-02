@@ -47,12 +47,22 @@ The penalties in Part 1 differ because the optima differ in curvature (§3.2). M
 | Lab 01-04.e | min-energy penalty at V*/2 | 41.7 | % |
 | Lab 01-04.f | min-energy penalty at 2V* | 66.7 | % |
 | Lab 01-04.g | RSS of the tolerance limits | 5.10 | % |
+| Lab 01-04.h | repeater-delay penalty for a 10% count error | 0.45 | % |
+| Lab 01-04.i | delay penalty of the nearest integer count, 6 | 0.14 | % |
 
 ## Discussion questions
 
 1. A design review proposes spending money to hold the repeater count exactly at its optimum. Using Part 1, how would you respond?
 2. In Part 2, when is worst-case analysis the right choice despite its pessimism?
 3. In Part 4, why does making $\tau_2$ *closer* to $\tau_1$ eventually make the answer *worse*? How does the L'Hôpital form avoid the problem?
+
+<details><summary>Answers to the discussion questions</summary>
+
+1. Push back. Near an optimum, the cost curve is flat to first order: the delay $T(n) = 20n + 800/n$ ps rises by only $\tfrac12(r + 1/r) - 1$ for a factor-$r$ error in $n$. A 2× error costs 25%, but a 10% error costs only **0.45**%. The count must also be an integer: the nearest one, 6, is already **0.14**% above the continuous optimum. Unless the money buys more than half a percent of delay at a point where delay is the binding constraint, spend it on whatever is far from its optimum. That is usually something else entirely.
+2. Use worst-case analysis when a single failure is unacceptable or very expensive: safety functions, absolute maximum ratings such as oxide breakdown, or a part that must work in every unit shipped at very high volume, where even a parts-per-million tail is many failures. It is also the right choice when the inputs are not independent (correlated tolerances add linearly), when their distributions are unknown or bounded rather than Gaussian, or when one term dominates, as in Part 2. There the statistical interval is already close to the worst case, so the extra margin costs little.
+3. The formula subtracts two nearly equal quantities and divides by their small difference, $\tau_1 - \tau_2$. Each quantity carries a rounding error of about one part in $10^{16}$, and that error survives the subtraction while the true difference shrinks, so the relative error grows as about $10^{-16}$ divided by the relative gap. Meanwhile the answer approaches the equal-$\tau$ limit only as fast as the gap shrinks. The total error is smallest when the two are balanced, near a gap of $\sqrt{10^{-16}} = 10^{-8}$, and at $10^{-14}$ rounding dominates. The L'Hôpital form is the limit itself, written without the subtraction, so it is accurate at zero gap. In code, switch to it (or to a short Taylor series in the gap) whenever the relative gap falls below about $10^{-8}$.
+
+</details>
 
 ## Optional hardware version
 

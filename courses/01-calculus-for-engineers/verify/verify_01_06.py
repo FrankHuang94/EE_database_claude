@@ -228,5 +228,9 @@ v.check("01-06.17i", math.atan(0.5))
 
 v.check("Lab 01-06.d", 2 - 2 * math.sqrt(1e-8))
 v.check("Lab 01-06.e", ((1 - 1e-8) / 20) / 3 * 1e-8 ** -0.5)
+v.check("Lab 01-06.f", 1 / (2 * math.pi * 1e3 * 1e-12) / 1e6)
+v.check("Lab 01-06.g", 1 / (2 * math.pi * 1e6 * 1e-12) / 1e3)
+from scipy.special import sici  # noqa: E402
+v.check("Lab 01-06.h", 100 * ((2 / math.pi) * sici(math.pi)[0] - 1) / 2)
 
 v.finish()

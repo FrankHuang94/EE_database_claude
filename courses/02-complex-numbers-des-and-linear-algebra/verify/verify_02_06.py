@@ -383,4 +383,7 @@ for _k in range(_n - 1):
     _piv.append(float(_A[_k + 1, _k + 1]))
 v.assert_true("chain of n unit resistors grounded at one end: last pivot 1/n", abs(_piv[-1] - 1 / _n) < 1e-12)
 
+# discussion answers
+v.check("Lab 02-06.j", 100 * 1915 / 399**2)
+
 v.finish()

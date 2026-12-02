@@ -277,4 +277,7 @@ v.check("25-08.14f", d14[3] / h9)
 v.check("25-08.14f1", r9 / d14[5])
 v.check("25-08.14f2", d14[6] / dp9)
 
+# discussion answers: flow at which the mean coolant rise per watt equals the plate's 0.035 K/W
+v.check("Lab 25-08.e", 1 / (2 * 1000 * 4180 * 0.035) * 60_000)
+
 sys.exit(v.finish())

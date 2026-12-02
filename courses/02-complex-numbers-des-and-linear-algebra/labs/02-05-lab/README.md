@@ -49,6 +49,14 @@ Chapter sections 3.1–3.3 (definition, properties, partial fractions), 3.6 (tra
 2. Why does SciPy report a double pole twice, and how do you assign its two residues to the $1/s$ and $1/s^2$ terms?
 3. A colleague applies the final-value theorem to an oscillator's transfer function and concludes the output settles to zero. What is wrong?
 
+<details><summary>Answers to the discussion questions</summary>
+
+1. The `s_xfer` block assumes a fixed $L$; it is a linear, time-invariant model by construction. A saturating inductor loses inductance at high current, so the real circuit becomes nonlinear. At high current it rises faster, rings at a higher frequency and can overshoot differently, and the step response no longer scales with the step size. The circuit model, given a nonlinear inductor model, would still be right. The transfer function would not, because Laplace analysis applies only to linear, time-invariant systems. At best it describes small signals around one operating point.
+2. A double pole is a repeated root of the denominator, so SciPy lists it once per multiplicity. The partial-fraction form must then include both $r_1/(s - p)$ and $r_2/(s - p)^2$, because a single term cannot produce the $te^{pt}$ behaviour of a repeated pole. `scipy.signal.residue` returns the residues for a repeated pole in order of increasing power: the first for $1/(s - p)$, the second for $1/(s - p)^2$. Here −0.5 belongs to $1/s$ and 2 to $1/s^2$, giving $y(t) = -0.5 + 2t + 0.5e^{-2t}$. Check by hand: the $1/s^2$ coefficient is $\lim_{s\to0} s^2F(s) = 4/2 = 2$.
+3. The final-value theorem holds only if every pole of $sF(s)$ lies strictly in the left half-plane, so that a final value exists. An oscillator has poles on the imaginary axis (or, while starting up, in the right half-plane). Its output never settles: it oscillates forever, or grows until a nonlinearity limits it. The theorem returns a number anyway, and the number means nothing. Always check pole locations before applying it.
+
+</details>
+
 ## Optional hardware version
 
 With a function generator, an oscilloscope, a 1 kΩ resistor and a 1 µF capacitor (τ = 1 ms): apply a 5 V, 2 ms pulse repeating every 20 ms, and measure the capacitor voltage at the end of the pulse and 1 ms later. Compare with 4.323 V and 1.590 V; the generator's own output resistance (often 50 Ω) slightly lengthens τ, so add it to $R$ in your prediction.

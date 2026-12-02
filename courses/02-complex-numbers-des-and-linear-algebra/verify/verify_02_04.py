@@ -277,4 +277,17 @@ yp17 = -sp.Rational(2, 9) * sp.cos(t16) + t16 / 3 * sp.sin(t16)
 v.assert_true("P17 y_p solves y'' + 4y = t sin t", sp.simplify(sp.diff(yp17, t16, 2) + 4 * yp17 - t16 * sp.sin(t16)) == 0)
 v.check("02-04.17a", float(yp17.subs(t16, sp.pi / 2)))
 
+# discussion answers
+v.check("Lab 02-04.g", 100 * (1 - math.exp(-math.pi * 10 / 100)))
+v.check("Lab 02-04.h", 100 * math.log(100) / math.pi)
+_w0 = 2 * math.pi
+_sim = solve_ivp(lambda t, y: [y[1], -(_w0 / 100) * y[1] - _w0**2 * y[0] + _w0**2 * math.cos(_w0 * t)],
+                 (0, 10), [0.0, 0.0], max_step=1e-3, rtol=1e-10, atol=1e-12)
+_tenth = _sim.y[0][_sim.t >= 9.0]
+v.assert_true("simulated build-up after 10 cycles is within 1 % of the envelope formula",
+              abs(np.abs(_tenth).max() / 100 - (1 - math.exp(-math.pi * 10 / 100))) < 0.01)
+_bp = lambda r, Q: 1 / math.sqrt(1 + Q**2 * (r - 1 / r) ** 2)  # noqa: E731  normalized band-pass magnitude
+v.check("Lab 02-04.i", _bq(lambda r: _bp(r, 0.7) - 1 / math.sqrt(2), 0.05, 1.0))
+v.check("Lab 02-04.j", _bq(lambda r: _bp(r, 0.7) - 1 / math.sqrt(2), 1.0, 20.0))
+
 v.finish()

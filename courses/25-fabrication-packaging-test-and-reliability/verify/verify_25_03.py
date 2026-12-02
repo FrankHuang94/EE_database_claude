@@ -326,4 +326,12 @@ v.check("25-03.16b2", qa_hi)
 v.check("25-03.16b3", 100 * qa_hi / 2.0e15)
 v.check("25-03.16c", 20 * rs_hi / 1e3)
 
+# discussion answers: apparent Cpk with smaller gauge noise (Example 25-03.8's process)
+def _cpk_app(sm):
+    return min(21.5 - 20.3, 20.3 - 18.5) / (3 * math.hypot(0.40, sm))
+
+
+v.check("Lab 25-03.e", _cpk_app(0.025))
+v.check("Lab 25-03.f", _cpk_app(0.075))
+
 sys.exit(v.finish())

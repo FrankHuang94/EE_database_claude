@@ -210,6 +210,7 @@ week = 7 * 24  # hours
 v.check("Lab 01-05.a", iavg * week)
 v.check("Lab 01-05.b", 0.010 * week)
 v.check("Lab 01-05.c", 0.01 * iavg * week)
+v.check("Lab 01-05.e", 100 * (0.010 * week) / (iavg / 10 * week))
 v.check("Lab 01-05.d", min(n for n in range(1, 10) if all(abs(P_N(n, t0) - P_exact) < 1e-6 for t0 in np.linspace(0, 0.02, 37))))
 
 v.finish()

@@ -42,12 +42,22 @@ This chapter's lab has no ngspice netlist: its subject is fields and geometry ra
 | Lab 01-10.a | Monte Carlo error reduction for 100× samples | 10 | — |
 | Lab 01-10.b | dies-per-wafer formula, 25 mm dies | 86.4 | — |
 | Lab 01-10.c | whole 25 mm dies, centered grid | 88 | — |
+| Lab 01-10.d | whole-die swing with grid placement, 25 mm dies, share of 86.4 | 8.1 | % |
+| Lab 01-10.e | whole-die swing with grid placement, 10 mm dies, share of 640 | 2.7 | % |
 
 ## Discussion questions
 
 1. Monte Carlo error falls as $1/\sqrt{N}$ in any dimension, while a grid needs $n^d$ points. Above what dimension does Monte Carlo win? Where do high-dimensional integrals arise in chip design (hint: process-variation analysis)?
 2. Why do whole-die counts vary with grid placement, and why does the variation matter more for large dies?
 3. In Part 3, the wire-like field has zero curl everywhere it is defined, yet circulates. How does this square with Stokes' theorem?
+
+<details><summary>Answers to the discussion questions</summary>
+
+1. A grid rule with error proportional to $n^{-p}$ in each dimension needs $N = n^d$ points, so its error falls as $N^{-p/d}$, while Monte Carlo's falls as $N^{-1/2}$ in any dimension. Monte Carlo wins when $p/d < 1/2$, that is, above about 4 dimensions for the trapezoid rule ($p = 2$) and above about 8 for Simpson's rule ($p = 4$). Chip design meets such integrals in statistical analysis of process variation. The yield of an SRAM array depends on the random threshold voltages of six transistors per cell across millions of cells. Statistical timing integrates over every gate's variation. Both use Monte Carlo SPICE or its smarter descendants (importance sampling for rare failures).
+2. Shifting the grid changes which dies along the wafer's circular edge are cut, so the count changes by a few dies near the edge. The number of edge dies is roughly the circumference divided by the die size, and each large die is a bigger fraction of the total. For 25 mm dies, the swing of 7 dies is **8.1**% of the formula's 86.4. For 10 mm dies, the swing of 17 is only **2.7**% of 640. For large AI dies, grid placement (and the shot layout, Course 25) is worth real money.
+3. Stokes' theorem equates the circulation around a loop to the curl integrated over a surface bounded by the loop, and it requires the field to be smooth everywhere on that surface. Any surface bounded by a loop around the origin must contain the origin, where this field is undefined. Its curl there behaves like a concentrated spike, $2\pi$ times a delta function, exactly like the current of an infinitely thin wire. Loops that do not enclose the origin can use a surface that avoids it, so their circulation is 0. The region with the origin removed is not simply connected, and that is where "zero curl implies zero circulation" fails.
+
+</details>
 
 ## Optional hardware version
 

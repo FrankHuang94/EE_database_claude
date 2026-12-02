@@ -112,5 +112,7 @@ base = sum(rng.triangular(a, m, b, n) for a, m, b in EX5)
 fix = np.where(rng.random(n) < q, rng.triangular(6, 8, 10, n), 0.0)
 v.check("Lab 00-05.2", np.quantile(base + fix, 0.8), tol=0.06)  # Monte Carlo noise ~0.01 week
 v.check("Lab 00-05.3", 0.5 ** (1 / 100))
+v.check("Lab 00-05.4", float(np.mean(base + fix) - np.mean(base)))  # simulated, not q * 8
+v.check("Lab 00-05.5", np.quantile(base + fix, 0.8) - np.quantile(base, 0.8), tol=0.06)
 
 v.finish()

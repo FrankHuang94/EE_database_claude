@@ -52,12 +52,21 @@ Chapter sections 3.2–3.3 (dot product, projection), 3.5 (matrix multiplication
 | Lab 02-06.g | nonzeros of G | 1915 | — |
 | Lab 02-06.h | correlation coefficient with seed 0 | 0.6188 | — |
 | Lab 02-06.i | unpivoted relative error at ε = 1e-4 | 2.8×10^-13 | — |
+| Lab 02-06.j | share of the 399 × 399 matrix that is nonzero | 1.20 | % |
 
 ## Discussion questions
 
 1. Part 6's grid has 399 unknowns but only 1,915 nonzeros. Why would a dense solver waste almost all its work, and how does the gap scale as the grid grows?
 2. Partial pivoting changed the answer of Part 4 but not of Part 3. What property of the matrix decides whether pivoting matters numerically?
 3. Four corner pads helped by about 5×, but chips use hundreds or thousands of supply bumps. Using Problem 02-06.14's result that drop scales with the square of pad spacing, explain why.
+
+<details><summary>Answers to the discussion questions</summary>
+
+1. A dense solver stores and factors all $399^2$ entries, of which only **1.20**% are nonzero, and spends about $n^3/3$ operations doing arithmetic on zeros. For an $N \times N$ grid the number of unknowns is $n \approx N^2$. The dense cost grows as $n^3 = N^6$, while the nonzeros grow only as $N^2$ and a good sparse solver (with a fill-reducing ordering such as nested dissection) costs about $N^3$. The gap therefore widens as $N^3$: power-grid analysis of a real chip, with millions of nodes, is possible only with sparse or iterative solvers.
+2. What matters is whether elimination meets a *small pivot* relative to the other entries in its column. Part 4's matrix has $\varepsilon$ in the pivot position, so the multipliers are about $1/\varepsilon$, the entries grow enormously, and rounding errors swamp the answer. The matrix itself is well conditioned; the *algorithm* without pivoting is unstable. Part 3's pivots are not small (the matrix is diagonally dominant), so there is no growth and pivoting changes nothing. Nodal conductance matrices of resistor networks are symmetric, positive definite and diagonally dominant, which is why circuit solvers can often skip pivoting for them.
+3. If the drop scales as the square of the pad spacing, it scales as $1/N_{pads}$ for pads spread over the die, since the spacing falls as $1/\sqrt{N_{pads}}$. Going from one corner pad to four cut the drop by about 5×. A bump array with a pitch ten times finer than the die size has about a hundred times more bumps and a drop about a hundred times smaller, which is what turns tens of millivolts into a few. Bumps are also needed for current: each carries a limited current before electromigration wears it out, so a chip drawing hundreds of amperes needs thousands of supply bumps anyway.
+
+</details>
 
 ## Optional hardware version
 

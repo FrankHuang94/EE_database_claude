@@ -129,9 +129,16 @@ Then open <http://127.0.0.1:8000>. The site uses symbolic links in `docs/`, whic
 
 ## 6. The ASIC flow (Course 19 and Capstone C2; optional)
 
-Course 19 takes a small block from RTL to layout with open-source tools (Yosys, OpenROAD and an OpenLane-style flow) on the SkyWater 130 nm open PDK, normally run inside Docker. The open-source ASIC flow ecosystem has been reorganizing (projects have been renamed, forked and re-homed), so **the exact installation steps will be written and verified when Course 19 is built** and dated at that time (tracked as an open issue in [PROGRESS.md](PROGRESS.md)). Until then, all you need is Docker Desktop (macOS/Windows) or Docker Engine (Linux).
+**You do not need a full ASIC flow for any required work.**
 
-The capstone also has a lighter path that needs no Docker: a passing Verilator testbench plus a Yosys synthesis report.
+- **Course 19 labs** run in Python, ngspice and Icarus Verilog. The timing lab (19-10) uses a subset of SkyWater's open SKY130 standard-cell library that is extracted into the repository, so no PDK installation is needed.
+- **Capstone C2, Route 1** needs Icarus Verilog and Verilator (§3) and Yosys. Install Yosys from PyPI at the version CI pins, so your synthesis results match the reference exactly:
+
+  ```bash
+  pip install yowasp-yosys==0.71.0.0.post1285
+  ```
+
+**Optional: a full RTL-to-GDS flow.** Capstone C2's Route 2 and the "Optional extensions" of 19-10 and 19-11 take a design through place and route on SKY130 with an open-source flow such as OpenROAD-flow-scripts or OpenLane, usually run inside Docker. These projects have been renamed, forked and re-homed over the past few years, and this repository has not verified their current installation steps (open issue 4 in [PROGRESS.md](PROGRESS.md)). Follow the flow's own documentation, and expect post-route results to differ from the teaching models.
 
 ## 7. Optional hardware kit
 

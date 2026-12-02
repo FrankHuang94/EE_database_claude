@@ -199,6 +199,9 @@ v.check("Lab 01-08.a", 100 * iv(2, 3e-3 / VT) / iv(1, 3e-3 / VT))
 Y17 = np.abs(np.fft.rfft(1.7 * np.cos(th) - 0.05 * (1.7 * np.cos(th)) ** 3)) / 2048
 v.check("Lab 01-08.b", 20 * math.log10(Y17[1] / 1.7))
 v.check("Lab 01-08.c", 1e4 / (1 + 1e4 * 0.01))
+terms30 = [30.0**n / math.factorial(n) for n in range(120)]
+v.check("Lab 01-08.d", max(terms30))
+v.check("Lab 01-08.e", 1 / sum(terms30))  # 1/e^30 from an all-positive series
 
 # ---------------------------------------------------------------- audit additions
 v.check("01-08.4b", float(sp.limit(sp.Abs(k / (k + 1)), k, sp.oo)) ** -1)

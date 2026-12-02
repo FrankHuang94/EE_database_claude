@@ -51,6 +51,14 @@ With $C = 1$ µF, $\tau = 10$ ms: $i_C(1\text{ µs})$ stays essentially 0.5 mA (
 2. The simulated source rises in 1 ns rather than instantly. Why does that barely change the measured one-sided limits? When would it matter?
 3. Where in your work (models, forecasts, valuations) do you rely on a limit that is never actually reached? How do you check that the approach is fast enough to matter?
 
+<details><summary>Answers to the discussion questions</summary>
+
+1. Bisection needs only a sign change, and it halves the bracket every step, so it cannot fail for one continuous variable. Newton's method uses the tangent, and with an exponential device the tangent from a poor guess can shoot to a voltage where $e^{V/V_T}$ overflows, or bounce between two points without converging (00-04, Problem 9). ngspice cannot simply switch to bisection, because a circuit has hundreds of unknowns and bisection has no multidimensional equivalent. Simulators instead limit each Newton step on junctions, add tiny conductances (gmin stepping) or ramp the sources up gradually (source stepping) until the iteration starts close enough to converge.
+2. The 1 ns rise is a millionth of the 1 ms time constant, so the capacitor gains almost no charge during the rise, and the measurements at 1 µs come a thousand rise times later. The smoothed edge changes the waveform only within the first few nanoseconds, far from where it is measured. It would matter if the rise time were comparable with the time constant or with the measurement instant. Then the "jump" in current would be spread out, and its peak would be lower. It also matters for an inductor, whose voltage $L\,di/dt$ is set by how fast the edge is.
+3. A DCF's terminal value assumes cash flows grow forever at a steady rate, a limit no company reaches. A steady-state model assumes transients have died out, and a long-run average assumes enough periods have passed. Check the speed of approach the way an engineer checks settling. Ask how many periods it takes to come within a few percent of the limit (the analogue of $3\tau$ to $5\tau$). Check what share of the answer comes from the "limit" part; terminal value is often most of a DCF. Then vary the horizon and see whether the answer moves.
+
+</details>
+
 ## Optional hardware version
 
 With a 9 V battery, a 10 kΩ resistor, a 100 µF capacitor (τ = 1 s, slow enough to watch) and a multimeter, close the circuit and read the capacitor voltage every second for 10 s. It starts at 0 (continuous) and approaches 9 V. Then put the meter in series on its current range (about 1 mA full scale) and repeat: the current is about 0.9 mA immediately and decays toward zero.

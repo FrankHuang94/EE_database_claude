@@ -38,12 +38,30 @@ Chapter sections 3.2–3.4 and Example 00-02.5 cover the background:
 |---|---|---|---|
 | Lab 00-02.1 | per-stage error probability, σ = 0.2 V | 6.21×10^-3 | — |
 | Lab 00-02.2 | error probability over 10 stages | 6.04 | % |
+| Lab 00-02.3 | far-end peak, 50 ns edge, from echo timing | 1.016 | V |
+| Lab 00-02.4 | overshoot, 500 ns edge | 0.16 | % |
+| Lab 00-02.5 | wavelength at 5 GHz, velocity 0.7c | 4.20 | cm |
+| Lab 00-02.6 | lumped limit, a tenth of a wavelength | 4.20 | mm |
 
 ## Discussion questions
 
 1. Why does the analog histogram (Part 2) widen as $\sqrt{N}$ rather than $N$?
 2. In Part 3, the slow-edge waveform overshoots by about 1.6%. Where does that small overshoot come from, given that the edge is 25 times longer than the round trip?
 3. Name one product you use daily whose design must treat some wires as transmission lines, and estimate the relevant frequency.
+
+<details><summary>Answers to the discussion questions</summary>
+
+1. Each stage adds *independent* noise, and the variances of independent noises add: after $N$ stages the variance is $N\sigma^2$, so the standard deviation is $\sigma\sqrt N$. Independent errors partly cancel, because some stages push up while others push down. Only a *correlated* error, such as the same offset at every stage, grows as $N$. That distinction matters later in noise budgets (Course 17) and in timing jitter: random terms add in quadrature, systematic terms add linearly.
+2. The line is still a line, even with a slow edge. Its distributed inductance and capacitance store energy, and both ends reflect: the open far end with $\Gamma_L = +1$ and the 10 Ω source with $\Gamma_s = (10 - 50)/(10 + 50) = -2/3$. Together they make an underdamped, lumped-looking LC circuit. The echoes in the lattice sum arrive $2T_D$ apart with alternating signs, so while the source is ramping each echo lags the one before by a round trip. When the ramp stops, the sum has overshot by
+
+$$
+\frac{2T_D}{t_r}\left|\sum_k k\,2\tau_s\Gamma_s^k\right| = \frac{2T_D}{t_r}\,\frac{2\tau_s\lvert\Gamma_s\rvert}{(1 - \Gamma_s)^2} = \frac{2}{50}\times 0.4,
+$$
+
+   giving a peak of **1.016** V, as simulated. The overshoot scales as round trip ÷ edge time: a 500 ns edge would overshoot by only **0.16**%. The lumped abstraction is never exact; it becomes an excellent approximation as the edge slows.
+3. Any phone or laptop with a USB 3 port qualifies. At 10 Gb/s (USB 3.2 Gen 2) the bit stream's fundamental is half the bit rate, 5 GHz. In a cable with a signal velocity of about $0.7c$ (an assumption typical of cable dielectrics), the wavelength is **4.20** cm, so anything longer than about **4.20** mm, a tenth of a wavelength, is a transmission line. That includes the cable, the connector and the board traces to the controller, which is why USB 3 channels are specified by impedance and loss rather than by resistance.
+
+</details>
 
 ## Optional hardware version
 

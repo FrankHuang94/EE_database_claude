@@ -428,4 +428,15 @@ v.check("07-05.15j", zm.real)
 v.check("07-05.15k", zm.imag)
 v.check("07-05.15l", 1e9 * (1 / zin15 - 1e-4).imag / w15)
 
+# Lab Part 4 (open issue 31): RMS by Parseval and peaks on a dense grid, independent of the notebook's sampling
+_ks = range(1, 16, 2)
+_ak = {k: (-1) ** ((k - 1) // 2) * 4 / (pi * k) for k in _ks}
+v.check("Lab 07-05.e", math.sqrt(sum(a * a / 2 for a in _ak.values())))
+_tt = np.linspace(0, 1e-3, 400_001)
+_rc = 1 / (2 * pi * 1e3)
+_x = sum(a * np.cos(2 * pi * 1e3 * k * _tt) for k, a in _ak.items())
+_y = sum(a * np.cos(2 * pi * 1e3 * k * _tt - 2 * math.atan(2 * pi * 1e3 * k * _rc)) for k, a in _ak.items())
+v.check("Lab 07-05.f", _x.max())
+v.check("Lab 07-05.g", _y.max())
+
 v.finish()

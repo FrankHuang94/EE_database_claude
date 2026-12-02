@@ -45,12 +45,25 @@ Chapter sections 3.1–3.9, and Examples 02-08.1 to 02-08.6.
 | Lab 02-08.c | smallest eigenvalue, 20-node ladder | 0.02234 | S |
 | Lab 02-08.d | largest eigenvalue, 20-node ladder | 3.978 | S |
 | Lab 02-08.e | rank of the noise-free image | 3 | — |
+| Lab 02-08.f | power-method steps to 1e-12 at ratio 0.9338 | 403 | — |
 
 ## Discussion questions
 
 1. The power method needed hundreds of iterations, yet the chain is within 0.01 of its steady state after 66 steps. Why does the power method's stopping tolerance ($10^{-12}$) take so much longer, and which eigenvalue sets its speed?
 2. In Part 5, the eigenvectors of the capacitance matrix do not depend on $C_c$, but the eigenvalues do. Why? What would break this if the two resonators were not identical?
 3. In Part 6, how would you choose the rank $k$ for real data, where the noise level is not known in advance?
+
+<details><summary>Answers to the discussion questions</summary>
+
+1. Both converge at a rate set by the second-largest eigenvalue, 0.9338: the error shrinks by that factor each step. Reaching 0.01 takes about 66 steps. Reaching the power method's tolerance of $10^{-12}$ takes $\ln10^{-12}/\ln0.9338$ ≈ **403** steps, six times as many, because the target is ten orders of magnitude tighter. For engineering purposes the chain is in steady state long before the power method declares convergence. The tolerance should be matched to the accuracy you need.
+2. The two resonators are identical, so swapping them leaves the circuit unchanged. The capacitance matrix has equal diagonal entries $C + C_c$ and equal off-diagonal entries $-C_c$, and for any such matrix the eigenvectors are $(1, 1)$ and $(1, -1)$ whatever $C_c$ is. The eigenvalues, $C$ and $C + 2C_c$, do depend on $C_c$. In the in-phase mode the coupling capacitor carries no current, so its frequency stays at 5.033 MHz. With non-identical resonators the symmetry is broken. The modes become unequal mixtures that depend on both $C_c$ and the detuning, and when the coupling is weak compared with the detuning, each mode lives mostly in one resonator and the complete energy transfer of Part 5 disappears.
+3. Plot the singular values on a log scale and look for a gap or knee: the signal's values stand above a floor of noise values that decline slowly. For random noise, the floor's upper edge can be predicted from the noise level and the matrix dimensions, and the noise level itself can be estimated from the bulk of small singular values. Other approaches:
+   - cross-validation: hold out some entries, reconstruct them at each $k$, and choose the $k$ that predicts them best;
+   - domain knowledge: the number of physical sources you expect.
+
+   Avoid a fixed "keep 99% of the energy" rule: it keeps noise when the signal is weak and drops signal when it is strong.
+
+</details>
 
 ## Optional hardware version
 

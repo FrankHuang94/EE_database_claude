@@ -48,12 +48,25 @@ Chapter sections 3.1–3.8 and Examples 03-04.1 to 03-04.7. The random-number ge
 | Lab 03-04.i | P(R > 3), σ = 1 | 0.01111 | — |
 | Lab 03-04.j | UCR at BER 1.5e-3 | 0.008722 | — |
 | Lab 03-04.k | mean wrong symbols at BER 1.5e-3 | 8.105 | — |
+| Lab 03-04.l | probability both dies are good if independent | 0.81 | — |
 
 ## Discussion questions
 
 1. In Part 1 the dies are positively correlated. Explain why that *raises* the fraction of pairs with no defects, and what it implies for the yield of a large die compared with a Poisson model.
 2. Part 4 shows the CLT underestimating the right tail of a skewed sum by a factor of three at 3σ. Name two engineering quantities that are sums of skewed terms, and say where a Gaussian budget for them would be risky.
 3. In Part 6, what physical mechanism in a receiver produces bursts, and which two remedies does the chapter mention?
+
+<details><summary>Answers to the discussion questions</summary>
+
+1. Positive correlation means defects tend to land on the same dies (or the same wafers), so they "pile up". For a given average number of defects, piling them up leaves more dies with none. Here both dies of a pair are good with probability 0.85, against **0.81** if they were independent with the same 90% marginal yield. A large die is like a pair (or a cluster) of small areas. With clustered defects its yield is higher than the Poisson model $e^{-AD}$ predicts, and the negative-binomial model $(1 + AD/\alpha)^{-\alpha}$ captures this (Course 25). A Poisson model is therefore pessimistic for large dies when defects cluster. Using it for a large AI die overstates its cost, while using an unclustered model for small dies overstates how uniform the yield is.
+2. Two examples:
+   - **Path delay at low supply voltage.** Each gate's delay is right-skewed (roughly log-normal) when the supply is near threshold, and a timing path sums dozens of them. A Gaussian budget at 3σ to 6σ understates the slow tail that sign-off must cover, which is why statistical timing uses non-Gaussian models there.
+   - **Latency in a system of queues.** Network or memory latency sums exponential-like waiting times. A Gaussian budget underestimates the 99.9th-percentile latency that service-level targets are written against.
+
+   Leakage summed over many transistors (each log-normal) is a third case, at the tail of the power distribution.
+3. In a wireline link, a *decision-feedback equalizer*: it subtracts interference using its own past decisions, so one wrong decision corrupts the next few and produces a burst. In wireless links, a deep fade also produces bursts. The chapter's remedies are *precoding* at the transmitter, which limits each DFE error event to about two bit errors, and *interleaving* codewords, which spreads a burst across several codewords so that each sees only a few errors. Interleaving costs latency and buffering.
+
+</details>
 
 ## Optional hardware version
 

@@ -145,4 +145,10 @@ v.assert_true("Monte Carlo mean first failure within 2% of eta_pkg*Gamma(1.25)",
               abs(first.mean() / (sc * math.gamma(1.25)) - 1) < 0.02)
 v.check("Lab 25-06.d", 1500 / 0.70 / 0.2)
 
+# discussion answers
+v.check("Lab 25-06.e", 1500 / 0.60 / 0.2)
+v.check("Lab 25-06.f", 0.05 * 0.70 / (1500 / 0.70) * 1e6)
+v.check("Lab 25-06.g", 0.05 * 0.60 / (1500 / 0.60) * 1e6)
+v.check("Lab 25-06.h", 0.8**8)
+
 sys.exit(v.finish())

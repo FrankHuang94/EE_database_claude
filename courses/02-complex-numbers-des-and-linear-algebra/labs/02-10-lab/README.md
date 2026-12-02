@@ -44,12 +44,24 @@ Chapter sections 3.1–3.6 and Examples 02-10.1 to 02-10.6.
 | Lab 02-10.b | float16 spacing at 256 | 0.25 | — |
 | Lab 02-10.c | float32 sum of 20,000 × 0.1 | 1999.659 | — |
 | Lab 02-10.d | float32 spacing near 1e8 | 8 | — |
+| Lab 02-10.e | condition number times single-precision unit roundoff at 1e8 | 5.96 | — |
 
 ## Discussion questions
 
 1. Plain Newton from 0 V took 173 iterations, beyond ngspice's default limit of 100 DC iterations, so a real simulator would give up. Which of its safeguards (limiting, GMIN, source stepping) would rescue it, and why does the 0.6 V start, at 33 iterations, scrape through?
 2. Why can an AI accelerator accumulate a dot product of FP8 or BF16 values safely in FP32, but not in BF16? Use the stalled float16 sum of Part 1 as evidence.
 3. In Part 5, refinement in single precision converged in two passes. Would it converge for κ = 10⁸? What would you change?
+
+<details><summary>Answers to the discussion questions</summary>
+
+1. From 0 V the diode carries almost no current, so the tangent is nearly flat and the first Newton step lands far above the answer, where the exponential is astronomically large. From there each step comes back down by only about one thermal voltage, and that crawl accounts for most of the 173 iterations. *Limiting* is what rescues it: the simulator caps each junction's voltage change at a few thermal voltages, which converts the long crawl into a few well-behaved steps (9 iterations limited, in Part 2). GMIN (a tiny conductance across each junction) improves the conditioning, and source stepping ramps the supply up from zero so that every solve starts near the previous answer; both are fallbacks when limiting is not enough. From 0.6 V the overshoot is much smaller, so the crawl back is shorter and the total, 33 iterations, stays under the default limit of 100.
+2. A dot product adds thousands of products into one growing sum. Once the sum is large, each new product may be smaller than half the spacing between representable numbers at that size, so the addition rounds to no change at all. That is exactly the float16 sum stuck at 256: with a spacing of 0.25, adding 0.1 rounds away. BF16 carries only 8 significant bits, so its spacing is relatively even coarser than float16's and the stall comes sooner. FP32 carries 24 bits, so the spacing near a large sum is still tiny compared with each product, and the products' own small relative errors stay small. Accelerators therefore multiply in FP8 or BF16 and accumulate in FP32.
+3. Not reliably. Refinement converges roughly when $\kappa$ times the factorization's unit roundoff is below 1. Single precision's unit roundoff is $2^{-24}$, so at $\kappa = 10^8$ the product is about **5.96**: the correction computed from the single-precision factors can be larger than the error it is meant to fix, and the iteration stagnates or diverges. Instead:
+   - factor in double precision;
+   - scale and equilibrate the matrix to reduce $\kappa$;
+   - use the low-precision factors as a preconditioner for an iterative solver such as GMRES (GMRES-based refinement), which tolerates much larger $\kappa$.
+
+</details>
 
 ## Optional hardware version
 

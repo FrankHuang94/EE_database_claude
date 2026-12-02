@@ -48,12 +48,28 @@ Chapter sections 3.1–3.7 and Examples 03-06.1 to 03-06.7. The notebook is seed
 | Lab 03-06.g | averaging scatter, T = 100 ms | 0.1414 | — |
 | Lab 03-06.h | exact scatter at T = 10 τc | 0.4243 | — |
 | Lab 03-06.i | fraction of offsets beyond ±2 mV | 0.04550 | — |
+| Lab 03-06.j | thermal noise density, 100 kΩ at 300 K | 40.70 | nV/√Hz |
+| Lab 03-06.k | RC corner, 100 kΩ and 10 pF | 159.2 | kHz |
+| Lab 03-06.l | RC corner, 10 kΩ and 10 pF | 1.592 | MHz |
 
 ## Discussion questions
 
 1. Part 1's offset population is stationary but not ergodic. Name a production-test situation where treating a long recording of one unit as representative would mislead you.
 2. Part 3's simulation gives the same voltage for 10 kΩ and 100 kΩ. Where does the extra noise density of the larger resistor go?
 3. Part 6 shows that 1/f noise defeats averaging. What circuit techniques remove it, and what do they cost?
+
+<details><summary>Answers to the discussion questions</summary>
+
+1. Characterizing offset, gain error or temperature drift on one "golden" unit and setting test limits or calibration constants from it. A long recording of one unit tells you that unit's own fixed offset very precisely, but nothing about the spread across units, which is set by random mismatch. The population, not the unit, decides yield. The same trap applies to a comparator's offset, an ADC's linearity errors, a crystal's frequency error and a sensor's zero-point error: each unit's value is fixed and its time average converges to it, not to the population mean.
+2. The larger resistor's extra noise is concentrated at low frequencies. Its density is $\sqrt{4kTR}$: **40.70** nV/√Hz for 100 kΩ against 12.87 nV/√Hz for 10 kΩ, but its RC corner is ten times lower (**159.2** kHz against **1.592** MHz with 10 pF). Above the corner, the capacitor shunts the noise to ground. The product of density squared and noise bandwidth, $4kTR \times 1/(4RC) = kT/C$, does not depend on $R$. The larger resistor puts more noise into fewer hertz, and the total across the capacitor is the same.
+3. Three families:
+   - **Chopping.** Modulate the signal above the 1/f corner, amplify it there, then demodulate. The 1/f noise and offset land at the chopping frequency, where a filter removes them. Costs: ripple and spikes at the chopping frequency, residual offset from charge injection, extra switches, and a signal bandwidth limited to below the chopping rate.
+   - **Auto-zeroing and correlated double sampling.** Sample the offset and low-frequency noise, then subtract them. Costs: sampled operation, and aliasing of wideband white noise into the band, which raises the white-noise floor.
+   - **Larger devices**, since 1/f noise power falls roughly as $1/(WL)$. Costs: area and capacitance, hence speed.
+
+   At system level, modulating the sensor's excitation and demodulating with a lock-in does the same job as chopping.
+
+</details>
 
 ## Optional hardware version
 

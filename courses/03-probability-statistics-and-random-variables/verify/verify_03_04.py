@@ -392,4 +392,7 @@ v.check("Lab 03-04.i", exp(-4.5))
 v.check("Lab 03-04.j", ucr_exact(n, t, ser(1.5e-3)))
 v.check("Lab 03-04.k", n * ser(1.5e-3))
 
+# discussion answers: independent pair with the same 90 % marginal yield
+v.check("Lab 03-04.l", (0.85 + 0.05) ** 2)
+
 sys.exit(v.finish())

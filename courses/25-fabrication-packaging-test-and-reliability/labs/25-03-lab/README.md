@@ -34,6 +34,8 @@
 | Lab 25-03.b1 | surface concentration after furnace anneal | 9.80e19 | cm⁻³ |
 | Lab 25-03.c | time to remove a 300 nm step at 25% density | 0.38 | min |
 | Lab 25-03.d | apparent Cpk with a 0.05 nm gauge | 0.99 | |
+| Lab 25-03.e | apparent Cpk with a 0.025 nm gauge | 0.998 | |
+| Lab 25-03.f | apparent Cpk with a 0.075 nm gauge | 0.983 | |
 
 The finite-difference and image-method junction depths agree to well under a nanometre; the simulated $C_{pk}$ is within 2% of the formula.
 
@@ -43,6 +45,19 @@ The finite-difference and image-method junction depths agree to well under a nan
 2. Part 2's furnace anneal moves the junction from 71 nm to about 244 nm. Which modern anneals avoid this, and what do they give up?
 3. Part 3's model lets only raised features touch the pad. What would a compliant pad change, and why do real recessed areas start polishing before the step is gone?
 4. In Part 4, how much does halving the gauge noise improve the apparent $C_{pk}$? When is a better gauge not worth buying?
+
+<details><summary>Answers to the discussion questions</summary>
+
+1. The surface does not let dopant leave the silicon; it reflects it. Mathematically, the image method adds a mirror copy of the profile above the surface, so the part of the Gaussian that would have spread into the air is folded back in. The dose stays in the silicon, the concentration near the surface rises, and at any depth the reflected profile is at least the free Gaussian's. The 10¹⁸ cm⁻³ crossing therefore moves slightly deeper.
+2. Spike rapid thermal anneals (about a second at peak), and millisecond flash-lamp or laser anneals. They activate dopants with very little diffusion, giving shallow, abrupt junctions. They give up:
+   - complete repair of implant damage (residual defects raise junction leakage);
+   - stability (the metastable activation can partly deactivate in later thermal steps);
+   - uniformity (heating depends on the local pattern density and its optical absorption);
+   - throughput and cost, plus stress and wafer-slip risk at the highest peak temperatures.
+3. A compliant pad deforms into recessed regions, so they feel some pressure and polish too. That lowers the planarization efficiency: more blanket material is removed for each nanometre of step removed, and wide recessed areas dish. Real pads are stiff over short distances but bend over long ones (millimetres, the planarization length). Steps narrower than that length see the rigid-pad behaviour of Part 3. Wide recessed areas start polishing before the step is gone, which is why CMP needs pattern-density rules and dummy fill.
+4. Very little. Gauge and process variances add, $\sigma_{obs}^2 = \sigma_p^2 + \sigma_m^2$. With $\sigma_p$ = 0.40 nm, halving $\sigma_m$ from 0.05 to 0.025 nm moves the apparent $C_{pk}$ only from 0.99 to **0.998** (the true value is 1.00). Halving the example's 0.15 nm gauge, by contrast, would lift it from 0.94 to **0.983**. A better gauge is not worth buying once its noise is a small fraction of the process spread (a gauge at one eighth of $\sigma_p$ costs under 1% of $C_{pk}$). At that point the money is better spent reducing the process variation itself, unless the gauge's error matters for guard-banding parts near the specification limits.
+
+</details>
 
 ## Optional hardware
 

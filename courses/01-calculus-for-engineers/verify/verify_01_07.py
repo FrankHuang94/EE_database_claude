@@ -219,6 +219,8 @@ z_only = math.hypot(14.722, x_only)
 v.check("Lab 01-07.f", x_only)
 v.check("Lab 01-07.g", z_only)
 v.check("Lab 01-07.h", 0.5 * 170**2 * 14.722 / z_only**2)
+v.check("Lab 01-07.i", 200 * 720 / 5000)
+v.check("Lab 01-07.j", 200 * (1 - math.exp(-720 / 5000)))
 
 # ---------------------------------------------------------------- audit additions (§3.7, Problems 16-19)
 from scipy.integrate import quad as _quad  # noqa: E402

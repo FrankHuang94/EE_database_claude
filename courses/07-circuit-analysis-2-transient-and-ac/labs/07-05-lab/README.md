@@ -53,6 +53,9 @@ python tools/run_spice.py 07-05
 | Lab 07-05.b | self-resonant frequency with 20 nH ESL | 355.9 | kHz |
 | Lab 07-05.c | −90° frequency of the hardware all-pass with 15 nF | 1.061 | kHz |
 | Lab 07-05.d | −90° frequency with 16 nF | 0.9947 | kHz |
+| Lab 07-05.e | RMS of the 8-harmonic unit square wave, in and out of the all-pass | 0.9873 | V |
+| Lab 07-05.f | peak of the 8-harmonic square wave (Gibbs overshoot) | 1.180 | V |
+| Lab 07-05.g | peak after the all-pass | 2.444 | V |
 
 ## Discussion questions
 

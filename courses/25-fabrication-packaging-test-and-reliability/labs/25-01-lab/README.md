@@ -45,6 +45,15 @@ The closed form and the ODE agree to better than 0.01 nm. The simulated WIP is w
 3. Below 1.27 mm the global wire's RC delay is smaller than its time of flight. What sets that wire's delay in practice, and which chapter models it?
 4. Little's law needed no assumption about the cycle-time distribution. Change the simulation's gamma shape parameter and confirm that the average WIP does not change. What does change?
 
+<details><summary>Answers to the discussion questions</summary>
+
+1. Oxidant must diffuse through the oxide already grown to reach the silicon. In the Deal–Grove model the growth rate is $dx/dt = B/(2x + A)$, which falls as $x$ rises. The first hour starts on thin oxide, where the surface reaction sets the pace and growth is fast. The later time is spent pushing oxidant through an ever-thicker layer, so growth slows toward the parabolic law $x \approx \sqrt{Bt}$. Doubling the thickness needs roughly four times the time.
+2. Thickness against time for short dry oxidations on clean, bare wafers: measured by ellipsometry (or X-ray reflectivity) at several temperatures, starting from minutes, and after the same pre-clean used in production. The $x_i$ patch stands in for the anomalously fast growth of the first few nanometres, so the early points matter most. The engineer fits $x_i$ (equivalently the time offset $\tau$) so that the model matches the thin-oxide data, and also measures the native oxide left after the clean.
+3. A short global wire behaves as a lumped capacitor: its delay is set by the driver's output resistance charging the wire and load capacitance, plus the driver's and receiver's own gate delays, not by the wire's own RC or its time of flight. [19-05](../../../19-digital-vlsi-design/chapters/19-05-interconnect.md) models this with the Elmore delay of driver plus wire, and [19-04](../../../19-digital-vlsi-design/chapters/19-04-sizing-and-logical-effort.md) sizes the driver. Transmission-line behaviour ([24-01](../../../24-high-speed-io-signal-integrity-and-photonics/chapters/24-01-signal-integrity-fundamentals.md)) takes over only when the driver is strong and the edges are fast compared with the time of flight.
+4. Little's law, average WIP = start rate × average cycle time, holds for any distribution, so changing the gamma shape leaves the average WIP at $\lambda T$. What changes is everything about the spread: the variance of cycle time, how much WIP fluctuates from week to week, and above all the tail of cycle time. A fab customer cares about the 95th-percentile delivery date, not just the mean, and a more variable fab needs more safety stock downstream even with the same average WIP.
+
+</details>
+
 ## Optional hardware
 
 None needed. A university microfabrication lab (EE143 or 6.152J style) typically lets students grow and measure oxides with an ellipsometer or by colour chart; comparing measured thicknesses with Part 1's model is the classic first experiment.

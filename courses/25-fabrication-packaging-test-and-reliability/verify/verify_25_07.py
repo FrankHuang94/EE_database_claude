@@ -270,4 +270,34 @@ v.check("Lab 25-07.b", 100 * die_yield(6, 0.6))
 v.check("Lab 25-07.c", be_nb)
 v.check("Lab 25-07.d", be_area)
 
+# discussion answers: chiplet break-even with exact whole-die counts (square dies, same cost per wafer area)
+import importlib.util as _ilu  # noqa: E402
+
+
+def _labmod(name):
+    spec = _ilu.spec_from_file_location(name, LAB / f"{name}.py")
+    mod = _ilu.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+_ch = _labmod("chiplets")
+_wafer = 0.30 * math.pi * 150**2
+
+
+def _cost_exact(areas, d0, test, pkg, attach):
+    s = 0.0
+    for a in areas:
+        side = math.sqrt(a)
+        s += (_wafer / _ch.sites_on_wafer(side, side, steps=12) + test) / _ch.y_poisson(a, d0)
+    return (s + pkg) / attach ** len(areas)
+
+
+def _gap_exact(a):
+    return _cost_exact([a], 0.1, 3, 50, 0.99) - _cost_exact([a / 4 * 1.1] * 4, 0.1, 3, 110, 0.99)
+
+
+v.assert_true("with exact die counts the chiplet break-even area lies between 470 and 500 mm2",
+              _gap_exact(470) < 0 < _gap_exact(500))
+
 sys.exit(v.finish())

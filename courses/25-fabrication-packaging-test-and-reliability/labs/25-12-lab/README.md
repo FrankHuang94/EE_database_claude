@@ -33,6 +33,7 @@
 | Lab 25-12.b | Vmin for 2.0 GHz | 0.565 | V |
 | Lab 25-12.c | break-even probability at $2 M/week | 0.338 | |
 | Lab 25-12.d | Wilson upper bound, 16 of 320 | 8.0 | % |
+| Lab 25-12.e | share of the total found in six weeks | 64.6 | % |
 
 The shmoo fit recovers $K$ within 2%, and the least-squares bug-discovery fit recovers the total within about 10% for the noise used.
 
@@ -42,6 +43,22 @@ The shmoo fit recovers $K$ within 2%, and the least-squares bug-discovery fit re
 2. Part 3: how does the fitted total change if you use only the first six weeks of data? What does that say about early "we're nearly done" claims?
 3. Part 4: which input to the decision tree is hardest to estimate in practice, and how would you bound it?
 4. How would you design a trace buffer's signal selection before tape-out, knowing you cannot change it afterwards?
+
+<details><summary>Answers to the discussion questions</summary>
+
+1. At each voltage, the boundary point is the highest frequency that passed. With noise, a point slightly above the true boundary sometimes passes by luck, and taking the maximum picks out exactly those lucky passes. That is an extreme-value bias: the fitted boundary sits *above* the true one, so the fit is optimistic, overstating Fmax and understating Vmin. Repeating each point and fitting the 50% (or the required) pass probability removes most of the bias. So does requiring several consecutive passes before counting a point as passing.
+2. With $b$ = 0.173 per week, six weeks find only **64.6**% of the total, and the cumulative curve has barely started to bend. The data cannot separate a large total found slowly from a smaller total found fast, so $a$ and $b$ trade off, and the fitted total is very uncertain; noise can push it either way by a large amount. An early "we're nearly done" claim based on a fitted total is not credible until the weekly discovery rate has visibly fallen. Ask for the rate per week of test effort, not the cumulative count, and check that test effort itself has not simply dropped.
+3. The probability that the metal ECO actually fixes the bug, without creating a new one. It depends on how certain the root cause is and whether spare cells can implement the fix, and history is sparse. Bound it with evidence: a focused-ion-beam edit on existing silicon that demonstrates the fix, simulation or emulation of the ECO netlist, and the team's past ECO success rate. Then compare the plausible range with the break-even of 0.338: if even the pessimistic end is above it, the decision does not depend on the estimate.
+4. Choose signals for *restorability*: state and control signals from which many others can be reconstructed by simulation, rather than wide data buses. Cover the risky places:
+   - interfaces between blocks from different teams or vendors;
+   - clock- and reset-domain crossings and power-state transitions;
+   - new or complex state machines;
+   - FIFOs and handshakes;
+   - interrupt and exception paths.
+
+   Then add flexibility, because the selection cannot change after tape-out: multiplexers that select among several signal groups, programmable triggers and filters, timestamps, cross-triggering between blocks, and compression. Finally, check the selection against known bug scenarios from past chips, and keep scan dumps as a fallback.
+
+</details>
 
 ## Optional hardware
 

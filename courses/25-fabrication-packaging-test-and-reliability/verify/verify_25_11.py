@@ -166,4 +166,23 @@ tb = optimize.brentq(lambda t: 0.01 * (1 - weak_cdf(t, 100, 0.5)) - 1e-5, 1, 1e6
 v.check("25-11.14a", tb)
 v.check("25-11.14b", tb / 50)
 
+# discussion answers
+import importlib.util as _ilu  # noqa: E402
+
+
+def _labmod(name):
+    spec = _ilu.spec_from_file_location(name, LAB / f"{name}.py")
+    mod = _ilu.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+_tc = _labmod("testcost")
+v.check("Lab 25-11.e", 100 * math.log(100) ** (1 / 0.3))
+_g10 = optimize.brentq(lambda g: _tc.escapes_overkill(3.0, g, 3.0, 0.15, 0.01)[0] - 1e-4, 0, 0.1)
+v.check("Lab 25-11.f", 1000 * _g10)
+v.check("Lab 25-11.g", 100 * _tc.escapes_overkill(3.0, _g10, 3.0, 0.15, 0.01)[1])
+_rev = [_tc.bin_revenue(3.0, s, [3.2, 3.0, 2.8], [500, 400, 300, 0]) for s in (0.15, 0.10)]
+v.check("Lab 25-11.h", 100 * (_rev[1] / _rev[0] - 1))
+
 sys.exit(v.finish())

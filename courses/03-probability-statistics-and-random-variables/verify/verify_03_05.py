@@ -334,4 +334,19 @@ v.check("03-05.17h", dd.mean() / se17)
 v.check("03-05.17i", nu17)
 v.check("03-05.17j", tdist.sf(dd.mean() / se17, nu17))
 
+# discussion answers
+from scipy.stats import t as student_t  # noqa: E402
+t4 = student_t.ppf(0.975, 4)
+v.check("Lab 03-05.j", t4)
+v.check("Lab 03-05.k", t4 / norm.ppf(0.975))
+
+
+def cpk_lower(cpk, n, conf=0.95):
+    return cpk - norm.ppf(conf) * sqrt(1 / (9 * n) + cpk**2 / (2 * (n - 1)))
+
+
+v.check("Lab 03-05.l", cpk_lower(1.40, 30))
+v.check("Lab 03-05.m", cpk_lower(1.35, 125))
+v.check("Lab 03-05.n", chi2.ppf(0.90, 2) / chi2.ppf(0.60, 2))
+
 sys.exit(v.finish())

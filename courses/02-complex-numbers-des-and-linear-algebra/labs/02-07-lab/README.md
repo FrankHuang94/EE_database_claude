@@ -53,6 +53,23 @@ Chapter sections 3.1–3.4 (determinants, volume, inverses), 3.7 (rank and the c
 2. The ladder's resistance matrix has every entry positive, and its largest entry is on the diagonal of the middle node. Explain both facts physically.
 3. Your colleague computes $\det\mathbf{G}$ for a 10,000-node power grid, finds $10^{-4000}$ (an underflow), and concludes the grid model is broken. What is wrong with the reasoning, and what should they check instead?
 
+<details><summary>Answers to the discussion questions</summary>
+
+1. Five parameters fitted to five points leave no degrees of freedom: the polynomial passes through every point, noise included. Between and beyond the calibration temperatures it wiggles to accommodate that noise, so it predicts new temperatures worse than the line does. The zero residual is a sign of overfitting, not accuracy. To justify a quadratic term you need:
+   - more points than parameters, with replicates to estimate the noise;
+   - a systematic curvature in the straight line's residuals;
+   - a statistically significant drop in error (here 3.87×10⁻⁵ to 1.806×10⁻⁵ V² must be weighed against the noise and the lost degree of freedom);
+   - better prediction of held-out points, ideally with a physical reason for the curvature as well.
+2. $R_{ij}$ is the voltage at node $i$ when 1 A is injected at node $j$. In a connected network of positive resistors, injected current can only flow "downhill" to ground. Every node therefore rises above ground, and no node can go negative (no node voltage can exceed the extremes set by the injection point and ground). Hence every entry is positive. The diagonal entry $R_{ii}$ is the resistance from node $i$ to ground. In the ladder the middle node reaches ground through 2 Ω in each direction, 1 Ω in parallel, while an end node sees 1 Ω ∥ 3 Ω = 0.75 Ω. The middle node is the furthest from ground, so its entry is the largest.
+3. The determinant is the product of all the eigenvalues, so it scales with the units and with the size of the matrix. Multiplying every conductance by 10 multiplies the determinant by $10^{10000}$, and a large, perfectly healthy grid can easily have a determinant far below the smallest representable number, like the $10^{-4000}$ your colleague found. A tiny determinant says nothing about singularity. Instead check:
+   - the condition number (the ratio of the largest to the smallest singular value, or a cheap estimate of it);
+   - the residual $\lVert\mathbf{G}\mathbf{v} - \mathbf{i}\rVert$ of an actual solve;
+   - that every node has a DC path to ground (a floating island makes the matrix truly singular).
+
+   If a determinant is needed, compute its logarithm (`slogdet`).
+
+</details>
+
 ## Optional hardware version
 
 Build the 1 Ω ladder of Example 02-07.2 at a safer scale with 1 kΩ resistors (so the resistance matrix is in kΩ). Use a bench supply with a 10 kΩ series resistor as an approximate 1 mA current source into node 1. Measure all three node voltages and divide by the measured current. You should find a column close to (0.75, 0.5, 0.25) kΩ. Then inject at node 3 and measure node 1 to check reciprocity.

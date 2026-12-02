@@ -298,4 +298,7 @@ v.check("02-10.17c", abs(_tr(0.05) - math.exp(-1)))
 v.check("02-10.17d", abs(_tr(0.1) - math.exp(-1)) / abs(_tr(0.05) - math.exp(-1)))
 v.check("02-10.17e", abs((1 / 1.1) ** 10 - math.exp(-1)))
 
+# discussion answers
+v.check("Lab 02-10.e", float(np.finfo(np.float32).eps) / 2 * 1e8)
+
 v.finish()

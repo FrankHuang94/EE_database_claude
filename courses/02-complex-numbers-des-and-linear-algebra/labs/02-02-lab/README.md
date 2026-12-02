@@ -58,6 +58,18 @@ Chapter sections 3.2 (equilibria and stability), 3.3 (the logistic equation), 3.
 2. In Part 3, why does the fit report a small error bar when the estimate is badly wrong? What would you ask a startup that projects a market size from two years of growth data?
 3. In Part 4, the response becomes very slow near the critical thermal resistance. How could you use that slowing as an early warning in a product's thermal measurements?
 
+<details><summary>Answers to the discussion questions</summary>
+
+1. A fast component with decay rate $\lambda$ is multiplied each step by $(1 - h\lambda/2)/(1 + h\lambda/2)$, which tends to −1 when $h\lambda \gg 1$. A mode that physically died out long ago therefore does not decay numerically; it flips sign every step at almost full size and shows up as a sawtooth ("trapezoidal ringing") superimposed on the slow solution. Backward Euler's factor, $1/(1 + h\lambda)$, tends to 0, so it kills such modes at once. Simulators switch to backward Euler for a step or two after a discontinuity, or use Gear (BDF) methods for stiff circuits. They accept first-order accuracy (or numerical damping) in exchange for a clean answer.
+2. The error bar comes from the curvature of the fit near its optimum, and it assumes the model is right and the noise is the only source of error. Three years of early, exponential-looking data barely depend on the capacity $K$, so the fit is nearly flat along $K$. The linearized error bar is then unreliable: the uncertainty is enormous, and the fit can still report a small one. Ask the startup:
+   - What in your data constrains the ceiling? Is there any sign of an inflection?
+   - What independent, bottom-up evidence supports the market size (customers × price × penetration)?
+   - How do the projections change if the ceiling is half or double?
+   - Have you backtested the method on an older market with a known outcome?
+3. Near the critical thermal resistance the net heat balance becomes flat around the equilibrium, so the restoring "force" is weak and the local time constant grows without limit (55.7 s at 0.32 K/W). This *critical slowing down* is measurable before the temperature itself looks alarming. Apply a small step in power, or watch the settling after normal load changes, and track the thermal time constant across units, ages or ambient conditions. A rising time constant means the electrothermal loop gain is approaching 1, a warning to add margin before runaway occurs.
+
+</details>
+
 ## Optional hardware version
 
 With a 10 kΩ resistor, a 100 µF electrolytic capacitor (τ = 1 s), a function generator and an oscilloscope (or a microcontroller's ADC): drive the RC with a slow triangle wave of 0.1 Hz and 1 V peak, and measure the output. On each ramp, after a few seconds, the output runs parallel to the input, lagging by about 1 s, so the error is the slope times τ. Then drive it with a 0.16 Hz sine ($\omega\tau \approx 1$) and confirm a 0.71 amplitude ratio and a 45° lag.

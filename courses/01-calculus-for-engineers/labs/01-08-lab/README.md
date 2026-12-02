@@ -39,12 +39,22 @@ Chapter sections 3.2–3.6 (series, convergence, Taylor's theorem), 3.7 (approxi
 | Lab 01-08.a | exponential HD2 at 3 mV | 2.900 | % |
 | Lab 01-08.b | cubic gain at 1.7 V | −1.00 | dB |
 | Lab 01-08.c | gain with A = 1e4, ideal 100 | 99.01 | — |
+| Lab 01-08.d | largest term of the series for e^(−30) | 7.76×10^11 | — |
+| Lab 01-08.e | e^(−30) | 9.36×10^-14 | — |
 
 ## Discussion questions
 
 1. In Part 3, why does the cubic amplifier produce no second harmonic, while the exponential device does?
 2. The differential version in "Your turn" cancels HD2. Which Taylor coefficients survive in an odd function such as $e^{x/2} - e^{-x/2} = 2\sinh(x/2)$?
 3. Part 1 shows $e^{-3}$ needing as many terms as $e^{3}$. Why is computing $e^{-30}$ from its series a bad idea in floating point?
+
+<details><summary>Answers to the discussion questions</summary>
+
+1. The cubic $y = a_1x + a_3x^3$ is an *odd* function, so a cosine input produces only odd harmonics: $\cos^3\theta = (3\cos\theta + \cos3\theta)/4$. The exponential's Taylor series contains every power, and the $x^2$ term turns $\cos\theta$ into $\cos^2\theta = (1 + \cos2\theta)/2$, a DC shift plus a second harmonic. In general, even-order terms make even harmonics and odd-order terms make odd harmonics.
+2. Only the odd ones: $2\sinh(x/2) = x + x^3/24 + x^5/1920 + \dots$. The even terms of $e^{x/2}$ and $e^{-x/2}$ are equal and cancel in the difference. A perfectly balanced differential pair therefore has no second harmonic; its first distortion product is the third. In real circuits the residual HD2 measures the mismatch between the two halves.
+3. The series for $e^{-30}$ alternates in sign, and its terms grow to about **7.76×10^11** (near $n = 30$) before they shrink, while the answer is only **9.36×10^-14**. Each large term carries a rounding error of about $2\times10^{-16}$ of itself, so the sum carries an error of order $10^{-4}$, about a billion times larger than the answer. This is catastrophic cancellation. Compute $1/e^{30}$ instead, where every term is positive and no cancellation occurs.
+
+</details>
 
 ## Optional hardware version
 

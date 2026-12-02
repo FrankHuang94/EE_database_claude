@@ -241,4 +241,10 @@ v.check("Lab 03-06.g", sqrt(2 * 1e-3 / 0.1))
 v.check("Lab 03-06.h", sqrt(var_time_average(1, 1e-3, 0.01)))
 v.check("Lab 03-06.i", 2 * norm.sf(2))
 
+# discussion answers
+kB = 1.380649e-23
+v.check("Lab 03-06.j", sqrt(4 * kB * 300 * 100e3) * 1e9)
+v.check("Lab 03-06.k", 1 / (2 * pi * 100e3 * 10e-12) / 1e3)
+v.check("Lab 03-06.l", 1 / (2 * pi * 10e3 * 10e-12) / 1e6)
+
 sys.exit(v.finish())

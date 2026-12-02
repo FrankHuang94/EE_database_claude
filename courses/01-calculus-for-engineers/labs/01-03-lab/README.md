@@ -47,6 +47,14 @@ A useful rule from Part 4: the tangent-line model stays within 10% for steps up 
 2. Why does the linear model always *underestimate* the diode's current change for a positive step, and *overestimate* its magnitude for a negative one?
 3. A relay driver's datasheet recommends a flyback diode. Using Part 5, explain to a non-engineer what happens without one.
 
+<details><summary>Answers to the discussion questions</summary>
+
+1. The ideal current is $i = C\,dv/dt$, and the slope of a piecewise-linear voltage jumps at each corner, so the ideal current is a *step* there. A numerical derivative on a grid cannot represent a step. The central difference that straddles a corner averages the two slopes and returns a value between the two levels for one sample, which shows up as a narrow glitch in the plot. That glitch is an artifact of differentiating a kink, not physics. A real circuit cannot change current instantly. The source's output resistance and the wiring's inductance make the current rise and fall over a short but finite time, and parasitic inductance and capacitance often add a little ringing. Real current spikes at switching edges come from those parasitics, not from the ideal capacitor.
+2. The exponential is *convex*: it bends upward, so it lies above every one of its tangent lines. For a positive step, the true current is above the tangent's prediction, so the linear model underestimates the increase. For a negative step, the true current also lies above the tangent, so it falls *less* than the tangent predicts, and the linear model overestimates the size of the decrease. Only for small steps, a few millivolts against $V_T \approx 26$ mV, is the curvature negligible.
+3. A relay coil is an inductor, and its current cannot stop instantly. When the transistor switches off, the coil generates whatever voltage it takes to keep the current flowing, $v = L\,di/dt$. Part 5 shows −1000 V for a 1 µs turn-off, far beyond what the transistor can withstand, so it breaks down, arcs or is destroyed, and the spike radiates interference. The flyback diode gives the current a harmless path to keep circulating through the coil, so it decays over milliseconds instead of being stopped in a microsecond. The analogy is water hammer: a valve slammed shut on flowing water makes a pressure spike; a bypass lets the flow slow down gently.
+
+</details>
+
 ## Optional hardware version
 
 With a function generator, a 1 kΩ resistor, a 100 nF capacitor and a two-channel oscilloscope: drive the RC series with a 1 kHz triangle wave, and look at the voltage across the 1 kΩ resistor. Because the RC time constant (0.1 ms) is much shorter than the period, most of the input voltage appears across the capacitor. The current is then approximately $C\,dv/dt$, and the resistor voltage approximately $RC\,dv/dt$: a square wave. You are watching a differentiator.

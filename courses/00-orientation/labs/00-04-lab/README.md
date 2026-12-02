@@ -57,12 +57,35 @@ Install the tools, prove they work, and learn to read and trust (or distrust) th
 | ID | Quantity | Value | Unit |
 |---|---|---|---|
 | Lab 00-04.1 | Newton iterations from 0.70 V to 1 nV | 5 | — |
+| Lab 00-04.2 | first Newton iterate from 0.60 V | 1.358 | V |
+| Lab 00-04.3 | step size during the crawl back | 25.9 | mV |
+| Lab 00-04.4 | Newton iterations from 0.60 V | 32 | — |
 
 ## Discussion questions
 
 1. The "M" typo produced a perfectly plausible-looking 5 V. What habits catch errors like this before they reach a design review?
 2. Why does Newton–Raphson converge so quickly near the answer, yet badly from 0.60 V? Sketch $g(V)$ and the tangent line at 0.60 V.
 3. What is the relationship between an answer key in this repository and a testbench in a chip project?
+
+<details><summary>Answers to the discussion questions</summary>
+
+1. Several layers, each cheap:
+   - Write the expected answer, with units and an order of magnitude, *before* simulating.
+   - Read every value back from the operating-point printout, not just the node you care about.
+   - Adopt naming rules ("meg" for 10⁶, never "M") and lint netlists for suspicious suffixes.
+   - Make the check automatic: an `EXPECT` line, an assertion, or a test that compares against an independent hand calculation.
+   - Have a second person review the netlist with the schematic.
+
+   A plausible wrong number is the dangerous kind, because nothing looks broken.
+2. Near the root, $g(V)$ is almost a straight line, so the tangent lands almost exactly on the zero. The remaining error is set by the curvature and is proportional to the *square* of the previous error. The number of correct digits roughly doubles each step (quadratic convergence), which is why 0.70 V converges in 5 iterations. At 0.60 V the diode carries little current, so $g$ is dominated by the resistor and its slope is shallow. The tangent therefore shoots far to the right: the first iterate is **1.358** V, where the exponential is astronomically large. From there each step only removes about one thermal voltage, **25.9** mV, because $g/g' \approx V_T$ when the exponential dominates. Crawling back to 0.6925 V takes **32** iterations. Your sketch should show a nearly flat tangent at 0.60 V crossing zero far to the right of the root. Circuit simulators limit the step size (Course 10) to avoid exactly this.
+3. They are the same idea. The answer key is the *golden reference*: the expected value, computed independently of the thing being checked. The verify script is the *self-checking testbench*: it recomputes each value and fails loudly on a mismatch. Both of these map onto chip practice:
+   - **Tolerance:** half a unit in the last digit plays the role of the comparison criterion.
+   - **Coverage:** `v.finish()`, which fails if any key entry goes unchecked, plays the role of coverage closure.
+   - **Regression:** CI on every push is the nightly regression run.
+
+   The limitation is also shared: a check only catches errors that its independent model does not repeat.
+
+</details>
 
 ## Optional hardware version
 

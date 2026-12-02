@@ -46,12 +46,24 @@ Chapter sections 3.3 (exponential response formula), 3.4 (frequency response and
 | Lab 02-04.d | f0 of rlc_ac.cir | 1591.5 | Hz |
 | Lab 02-04.e | upper sideband gain with R = 10.65 Ω | 0.718 | — |
 | Lab 02-04.f | upper sideband frequency | 14.41 | MHz |
+| Lab 02-04.g | fraction of final amplitude after 10 cycles at Q = 100 | 27.0 | % |
+| Lab 02-04.h | cycles to 99 % at Q = 100 | 147 | — |
+| Lab 02-04.i | lower half-power ratio at Q = 0.7 | 0.515 | — |
+| Lab 02-04.j | upper half-power ratio at Q = 0.7 | 1.943 | — |
 
 ## Discussion questions
 
 1. A colleague measures a resonator's gain by driving it at $\omega_0$ for 10 cycles and reading the amplitude. For $Q = 100$, how wrong is the measurement, and how should it be done instead?
 2. Why does the half-power band of a low-$Q$ band-pass extend much further above $\omega_0$ than below it?
 3. In Part 4, damping turns linear growth into a saturating build-up. What sets the final amplitude, and how long does it take to get there?
+
+<details><summary>Answers to the discussion questions</summary>
+
+1. From rest, the envelope builds up as $1 - e^{-\pi n/Q}$ after $n$ cycles. For $Q = 100$ and 10 cycles that is only **27.0**% of the final amplitude, so the gain reads almost four times too low. To reach 99% takes $Q\ln100/\pi$ ≈ **147** cycles. Do it properly by waiting well past that before reading the amplitude. Alternatively, measure $Q$ from the free decay (ring-down) or from the −3 dB bandwidth of a slow swept measurement and compute the gain, or fit the build-up envelope rather than reading one point. The general rule is that a resonator needs about $Q$ cycles to respond to any change.
+2. The half-power points satisfy $r_2 - r_1 = 1/Q$ and $r_1r_2 = 1$: they are symmetric about $\omega_0$ on a *logarithmic* axis, not a linear one. For a narrow band the difference is invisible. For a wide one it is large: at $Q = 0.7$ the band runs from **0.515** to **1.943** times $\omega_0$, extending 94% above but only 49% below. Equal ratios are unequal distances. Above $\omega_0$ a given ratio covers more hertz.
+3. Damping sets the final amplitude. At steady state the energy the drive supplies each cycle equals the energy the damping removes, which gives an amplitude $Q$ times the static (low-frequency) response. Without damping that balance never comes, and the amplitude grows linearly forever. The envelope approaches its final value as $1 - e^{-t/\tau}$ with $\tau = 2Q/\omega_0$ (that is, $1/(\zeta\omega_0)$), so reaching 99% takes about $Q\ln100/\pi$ cycles, the same count as in question 1. High $Q$ means a large final amplitude *and* a long wait to reach it.
+
+</details>
 
 ## Optional hardware version
 

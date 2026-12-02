@@ -107,5 +107,8 @@ v.check("00-04.10a", abs(2.21 - 2.2046))
 
 # lab ------------------------------------------------------------------------------
 v.check("Lab 00-04.1", iterations(0.70)[0])
+v.check("Lab 00-04.2", newton_step(0.60))
+v.check("Lab 00-04.3", (newton_step(0.60) - newton_step(newton_step(0.60))) * 1e3)
+v.check("Lab 00-04.4", n06)
 
 v.finish()

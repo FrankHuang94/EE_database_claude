@@ -35,6 +35,8 @@
 | Lab 25-02.b2 | dipole contrast, in and out of focus | 0.906 | |
 | Lab 25-02.c | standard deviation of absorbed photons | 20.2 | |
 | Lab 25-02.d | throughput at 60 mJ/cm² | 135 | wph |
+| Lab 25-02.e | throughput at 120 mJ/cm² | 75.9 | wph |
+| Lab 25-02.f | scanner time per wafer, 120 against 30 mJ/cm² | 2.90 | — |
 
 The simulated standard deviation is within 1% of $\sqrt N$. On axis, the 160 nm image's field crosses zero, so its contrast at focus is essentially 1; three orders interfere, and defocus moves the first orders out of phase with the zeroth. The symmetric dipole's two orders accumulate the same defocus phase, so its contrast does not change.
 
@@ -44,6 +46,15 @@ The simulated standard deviation is within 1% of $\sqrt N$. On axis, the 160 nm 
 2. The dipole image is immune to defocus here. What happens to a layout with lines in both directions?
 3. Halving the photon noise needs four times the dose. Using Part 4, what does that cost in throughput?
 4. Which of this lab's simplifications (scalar optics, thin mask, no resist blur) would matter most at EUV's smallest pitches?
+
+<details><summary>Answers to the discussion questions</summary>
+
+1. A dipole is placed so that, for one pitch, the zeroth and first diffraction orders sit symmetrically in the pupil, where they suffer equal defocus phase and give full contrast. The orders' separation is $\lambda/p$, so at any other pitch the pair is off-centre. Its two orders then pick up different defocus phases, the contrast falls, and at some pitches a further order enters or the first order leaves the pupil. Some intermediate pitches print poorly (so-called forbidden pitches). That is why real layouts on dipole-illuminated layers are restricted to a few pitches, and why sub-resolution assist features and source–mask optimization are used.
+2. A dipole oriented for vertical lines sees horizontal lines as if lit on-axis or not at all, so their contrast collapses. Layouts with both orientations need two exposures with orthogonal dipoles (and two masks, at twice the cost and overlay risk), or a compromise source such as a quadrupole or annulus with lower contrast for both. This is a large part of why advanced logic layers are drawn with unidirectional lines (gridded design rules), with the orthogonal connections made on the next metal layer.
+3. Four times the dose is 120 mJ/cm². With Part 4's model (6 s of overhead plus exposure time proportional to dose), the throughput falls from 220 to **75.9** wafers per hour, so each wafer costs about **2.90** times as much scanner time. That is the stochastic trade-off: noise improves only as the square root of dose, while cost rises almost linearly with it. It is why better resist absorption and more source power are worth so much.
+4. At EUV's smallest pitches the *thin-mask* assumption and the missing *resist blur* matter most. The absorber is several wavelengths thick compared with the features, and EUV light strikes the mask at an angle, so 3-D mask effects shift best focus with pitch, shadow one side of each feature and move pattern placement. Resist blur from acid and secondary-electron diffusion is a few nanometres, comparable with a half-pitch of about 10 nm, and it lowers the contrast this lab computes. Scalar optics matters less at 0.33 NA but becomes significant at high NA (0.55), where polarization changes how the orders interfere.
+
+</details>
 
 ## Optional hardware
 

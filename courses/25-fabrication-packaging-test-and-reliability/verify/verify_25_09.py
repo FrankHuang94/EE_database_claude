@@ -248,4 +248,8 @@ v.check("Lab 25-09.c", mc)
 v.assert_true("Monte Carlo pass fraction within 0.005 of exp(-chi2/2)", abs(mc - math.exp(-chi / 2)) < 0.005)
 v.check("Lab 25-09.d", hbm_sim(2000, 5, 2)[2])
 
+# discussion answers
+from scipy.stats import chi2 as _chi2  # noqa: E402
+v.check("Lab 25-09.e", 2 * _chi2.ppf(0.90, 2) / _chi2.ppf(0.60, 2))
+
 sys.exit(v.finish())

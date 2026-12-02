@@ -44,6 +44,14 @@ The same six reviews, spent differently, give opposite outcomes. Crammed reviews
 2. The model ignores *failed* reviews. How would forgetting a card and relearning it change the schedule?
 3. Which of your past study habits does this lab argue against?
 
+<details><summary>Answers to the discussion questions</summary>
+
+1. In the model, a review multiplies stability by $1 + k(1 - R)$, where $R$ is the recall at the moment of review. Reviewing while $R$ is near 1 gives a factor near 1: you rehearse something you still know, and the memory barely strengthens. It matches the familiar experience of rereading notes that feel fluent and then failing to recall them a week later. Effortful retrieval of something half-forgotten builds more lasting memory than recognition of something fresh.
+2. The model has no failure: a review at $R \approx 0$ even gives the largest boost, $1 + k$. In reality a failed recall means relearning, and the memory's stability drops back toward its starting value (a *lapse*). A realistic schedule therefore reviews before recall falls too far. It shortens the interval after a failure and lengthens it after each success. That is how spaced-repetition tools work: you set a target recall, and the tool schedules each card when its predicted recall falls to that target. Keep a card that you fail repeatedly in your error log; it usually means a concept was never understood, not that it was forgotten.
+3. Massed practice: cramming before an exam, rereading a chapter several times in one sitting, or working ten problems of one type in a row. All three feel productive because recall is high during the session. The lab shows that the same effort, spread over expanding intervals, leaves you remembering far more weeks later.
+
+</details>
+
 ## Optional hardware version
 
 None. Instead, install Anki and import [flashcards/00-orientation.csv](../../../../flashcards/00-orientation.csv) following [flashcards/README.md](../../../../flashcards/README.md).

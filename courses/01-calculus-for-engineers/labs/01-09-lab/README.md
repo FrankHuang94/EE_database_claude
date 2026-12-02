@@ -45,6 +45,14 @@ Chapter sections 3.2–3.4 (partial derivatives, small-signal models, implicit d
 2. The numerical optimizer and the Lagrange solution agree. When would you trust the optimizer *more* than a closed form? When *less*?
 3. In machine-learning terms, what does "ill-conditioned loss landscape" mean, and what is the cost in accelerator hours?
 
+<details><summary>Answers to the discussion questions</summary>
+
+1. At a fixed current, $dV/dT \approx (V - V_{g0})/T - \text{(a small constant)}$, where $V_{g0} \approx 1.2$ V is the extrapolated bandgap voltage. The forward voltage $V$ is below $V_{g0}$, so the first term is negative, and the further $V$ sits below the bandgap the more negative it is. A lower current means a lower $V$: here a hundredfold cut, to 10 µA, lowers $V$ by $2V_T\ln10 = 0.119$ V, so the slope steepens by $0.119/300$ = 0.40 mV/K, to −2.21 mV/K. Physically, at low current the diode relies more heavily on the steeply temperature-dependent saturation current.
+2. Trust the optimizer more when the closed form rests on assumptions the real problem breaks. These include inequality constraints that become active (at 1 mW water-filling turns one channel off, while an equality-constrained Lagrange solution would give it negative power), integer variables, or a model too complicated to solve by hand. Trust it less when the problem may have several local minima, when it is badly scaled (Part 2), or when it stops at a loose tolerance. Trust it less also when you need to know *why* the optimum is where it is and how it moves, which a closed form shows directly. Best practice: use each to check the other.
+3. An ill-conditioned loss is shaped like a long, narrow valley: very steep across, very flat along. The ratio of curvatures is the condition number. Plain gradient descent must use a step small enough not to diverge in the steep direction, so it crawls along the flat one, and the number of steps grows roughly in proportion to the condition number (about 36 steps for a ratio of 10 and about 348 for 100 in Part 2). In training, steps are accelerator-hours, so a badly conditioned model costs proportionally more compute. Normalization layers, adaptive optimizers and careful initialization exist largely to improve conditioning.
+
+</details>
+
 ## Optional hardware version
 
 With a multimeter, a 1N4148 diode, a 9 V battery, a 10 kΩ resistor (about 0.8 mA) and a hair dryer or a cup of warm water (with the diode in a sealed plastic bag): measure the diode voltage at room temperature and when warmed, using a kitchen thermometer for the temperature. The voltage should fall by roughly 2 mV per °C. Never heat components beyond their ratings.

@@ -175,4 +175,20 @@ v.assert_true("Problem 13: the exact integral over whole test intervals agrees w
               abs(dual_exact(20e-9, lam_d, 720, 720 * 20) / (20e-9 * lam_d * 360) - 1) < 5e-3)
 v.check("25-10.13c", 7500 / 360)
 
+# discussion answers
+import importlib.util as _ilu  # noqa: E402
+
+
+def _labmod(name):
+    spec = _ilu.spec_from_file_location(name, LAB / f"{name}.py")
+    mod = _ilu.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+_q = _labmod("qual")
+v.check("Lab 25-10.e", 100 * (1 - 0.01 * 220 / 200))
+_prof = [(-40, 0.05), (70, 0.65), (110, 0.20), (125, 0.10)]
+v.check("Lab 25-10.f", 100 * _q.profile_stress_hours(_prof, 20000, 0.7, 150) / _q.profile_stress_hours(_prof, 20000, 0.5, 150))
+
 sys.exit(v.finish())

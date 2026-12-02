@@ -46,12 +46,22 @@ Chapter sections 3.1–3.2 (RMS and average power), 3.5 (probability densities) 
 | Lab 01-07.f | reactance with only L3 changed | 25.50 | Ω |
 | Lab 01-07.g | impedance with only L3 changed | 29.44 | Ω |
 | Lab 01-07.h | power with only L3 changed | 245.4 | W |
+| Lab 01-07.i | expected failures per 720 h month, 200 servers, with replacement | 28.8 | — |
+| Lab 01-07.j | expected failures per 720 h month, 200 servers, no replacement | 26.8 | — |
 
 ## Discussion questions
 
 1. Why do average-responding meters under-read peaky waveforms such as rectifier currents, and over-read flat-topped ones such as square waves?
 2. Part 2 assumes a "busy" input. What happens to the uniform-error model for a DC input, or for a very slow ramp? (Hint: is the error still random?)
 3. A supplier quotes MTBF = 5000 h for a server. Using Part 3, how many failures should a 200-server fleet expect per month?
+
+<details><summary>Answers to the discussion questions</summary>
+
+1. An average-responding meter measures the average of $|v|$ and multiplies it by the sine wave's form factor, $\pi/(2\sqrt2) \approx 1.111$, so it is correct only for sines. RMS squares the signal before averaging, which weights large values heavily. A peaky waveform such as a rectifier current has most of its RMS in tall, narrow pulses, so its true ratio of RMS to average is much larger than 1.111, and the meter under-reads (−40.5% here). A square wave has RMS equal to its average, a ratio of 1, so multiplying by 1.111 over-reads by 11.1%. For anything but a clean sine, use a true-RMS meter.
+2. The uniform-error model needs the input to cross many quantization levels in an irregular way, so the error looks random. For a DC input the error is a single fixed value somewhere in ±½ LSB. It is not random at all, and averaging more samples does not reduce it. For a slow ramp the error is a deterministic sawtooth, periodic and correlated from sample to sample, so it appears as harmonics and spurious tones rather than white noise. The cure is *dither*: add a small random signal before quantizing so the error decorrelates, then average or filter it away.
+3. With a constant failure rate of 1/(5000 h), as in Part 3, and failed servers replaced as they fail, a 720 h month gives $200 \times 720/5000 = $ **28.8** expected failures, about one a day. Without replacement, the expected count is $200(1 - e^{-720/5000}) = $ **26.8**. Two cautions. MTBF is not a lifetime: 5000 h does not mean servers last 5000 h, only that the fleet fails at that average rate in its useful-life period. And the constant rate excludes infant mortality and wear-out, both of which a real fleet sees.
+
+</details>
 
 ## Optional hardware version
 

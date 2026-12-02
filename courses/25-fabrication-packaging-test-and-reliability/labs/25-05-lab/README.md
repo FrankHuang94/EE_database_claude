@@ -45,6 +45,26 @@ The simulated fraction is within 10% of the analytical value (Monte Carlo noise)
 3. Why might a startup pay for a dedicated run even below the break-even area?
 4. At what analog fraction does Example 25-05.6's shrink stop paying, and what does that say about mixed-signal product roadmaps?
 
+<details><summary>Answers to the discussion questions</summary>
+
+1. Corners alone cover only global variation, so signoff adds on-chip variation (OCV) margins:
+   - **OCV:** a flat derate on every cell's delay.
+   - **AOCV:** derates that shrink with path depth and distance, because random local variation partly averages along a long path.
+   - **POCV/SOCV:** a statistical σ per cell from the library's variation data, combined root-sum-square along each path.
+   - **Statistical STA and Monte Carlo SPICE:** used where the margin is too costly to guess, such as SRAM and critical paths at low voltage.
+
+   19-10 covers the corner-and-derate flow.
+2. The back gate couples to the channel through two capacitances in series, the buried oxide's $C_{BOX}$ and the depleted body's $C_{Si}$. The body is thin and silicon's permittivity is three times the oxide's, so $C_{Si}$ is much larger than $C_{BOX}$, and the series combination is set almost entirely by the smaller one. Thinning the body raises an already-large capacitance, which barely changes the series value. Halving the BOX doubles the small one, and the coupling roughly doubles with it.
+3. Reasons a startup pays for a dedicated run below break-even:
+   - **Schedule:** shuttles run on fixed dates, and a dedicated run starts when the design is ready, so a missed slot can cost months of runway.
+   - **Volume:** a shuttle yields a few tens of parts, while a dedicated run yields full wafers for customer samples, qualification and reliability testing.
+   - **Control:** split lots across process corners, held wafers for a metal fix, and confidentiality.
+
+   If being months earlier to customers is worth more than the cost difference, the dedicated run wins.
+4. At about 42% analog and I/O (the break-even fraction of Part 4): beyond it the shrink makes the die more expensive, because analog and I/O barely shrink while the newer wafer costs more. Mixed-signal products therefore stay on mature nodes, or split: digital logic on an advanced node, analog and I/O on a mature or specialty node, joined in a package. That is why 40 nm to 22 nm platforms remain the workhorses for microcontrollers, power management and RF, and why their roadmaps advance by features and process options more than by node.
+
+</details>
+
 ## Optional hardware
 
 None needed. Open PDKs (SkyWater SKY130, GF180MCU) can be downloaded and inspected: their DRC decks, SPICE corner models and pcells are the real counterparts of §3.2.

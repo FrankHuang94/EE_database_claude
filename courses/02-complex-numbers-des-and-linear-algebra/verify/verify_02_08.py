@@ -277,4 +277,7 @@ v.assert_true("similar matrices share eigenvalues", np.allclose(np.sort(np.linal
 v.assert_true("Hermitian example [[2, j], [-j, 2]] has eigenvalues 1 and 3", np.allclose(np.linalg.eigvalsh(np.array([[2, 1j], [-1j, 2]])), [1, 3]))
 v.assert_true("rotation eigenvector (1, -j) for +j", np.allclose(np.array([[0, -1], [1, 0]]) @ np.array([1, -1j]), 1j * np.array([1, -1j])))
 
+# discussion answers
+v.check("Lab 02-08.f", math.log(1e-12) / math.log(0.9338))
+
 v.finish()

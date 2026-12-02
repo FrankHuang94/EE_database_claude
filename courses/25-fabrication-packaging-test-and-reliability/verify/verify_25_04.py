@@ -253,4 +253,7 @@ v.check("25-04.15c", math.exp(-tot * 2))
 ac15h = integrate.quad(lambda x: L15 * (x - 20e-6) * dens(x), 20e-6, np.inf)[0]
 v.check("25-04.15d", math.exp(-1e6 * ac15h / 100 * 2))
 
+# discussion answers
+v.check("Lab 25-04.e", 100 * (n_exact / dpw(294, a1) - 1))
+
 sys.exit(v.finish())

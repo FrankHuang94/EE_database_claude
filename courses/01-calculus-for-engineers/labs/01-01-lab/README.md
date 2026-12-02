@@ -48,6 +48,14 @@ Five points with 5% noise pin the exponent down only to about ±0.1, which is en
 2. The noisy-fit histogram is roughly bell-shaped. Where have you seen the same thing in finance, for example when estimating a stock's beta from a few data points?
 3. Part 3 held $I_s$ fixed. In a real diode $I_s$ rises steeply with temperature. Will the voltage at a fixed current go up or down as the diode warms? (Answer in [09-06](../../../09-semiconductor-devices/chapters/09-06-pn-junction-iv-and-capacitance.md); the usual result is about −2 mV/K.)
 
+<details><summary>Answers to the discussion questions</summary>
+
+1. A semilog plot shows $\ln y$ against $x$. An exponential $y = Ae^{bx}$ becomes $\ln y = \ln A + bx$, a straight line of slope $b$. A power law $y = Ax^n$ becomes $\ln y = \ln A + n\ln x$, which is straight in $\ln x$, not in $x$, so it curves on a semilog plot. To straighten a power law, plot $\log y$ against $\log x$ (a log-log plot); the slope is the exponent $n$. That is exactly what Part 4's fit does.
+2. Estimating a stock's beta by regressing its returns on the market's over a short window. The fitted slope varies from sample to sample, with a roughly bell-shaped distribution around the true value. Its spread shrinks as $1/\sqrt n$ with more observations, and as the market returns in the window spread wider. The same two levers apply here: more points, or points spread over a wider range of $V$, pin the exponent down better.
+3. Down. The thermal voltage grows in proportion to $T$, which by itself would raise $V = V_T\ln(I/I_s)$. But $I_s$ rises much faster, roughly doubling every few kelvin, so $\ln(I/I_s)$ shrinks. The net effect is a voltage that falls by about 2 mV per kelvin at a fixed current. Bandgap references (20-03) and on-chip temperature sensors are built on exactly this predictable slope.
+
+</details>
+
 ## Optional hardware version
 
 With a multimeter, a 1N4148 (or any small-signal silicon) diode, a 9 V battery and resistors of 1 MΩ, 100 kΩ, 10 kΩ and 1 kΩ: put each resistor in series with the diode across the battery, then measure the diode voltage and the resistor voltage (current = resistor voltage / R). Plot current on a log axis against diode voltage. You should see a nearly straight line of roughly 60 mV per decade (somewhat more for real diodes, whose ideality factor exceeds 1), bending at the highest current where series resistance matters.

@@ -269,4 +269,10 @@ v.check("25-02.15b1", 2 * edge)
 v.check("25-02.15b2", 2 * ell * 0.05)
 v.check("25-02.15c", 100 * 0.75 / ell)
 
+# discussion answers: Part 4's throughput model (6 s overhead plus exposure time proportional to dose)
+_t30 = 3600 / 220
+_t120 = 6 + (_t30 - 6) * 120 / 30
+v.check("Lab 25-02.e", 3600 / _t120)
+v.check("Lab 25-02.f", _t120 / _t30)
+
 sys.exit(v.finish())

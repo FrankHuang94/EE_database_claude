@@ -64,6 +64,8 @@ Check your predictions against these only after you have made them.
 | Lab 02-01.Q1 | steady-state output at t = 0 (discussion Q1) | 3.58 | V |
 | Lab 02-01.H1 | amplitude ratio with 50 Ω source | 0.835 | — |
 | Lab 02-01.H2 | delay with 50 Ω source | 92.8 | µs |
+| Lab 02-01.Q2 | time constant of the start-up transient | 0.1 | ms |
+| Lab 02-01.Q3 | five time constants | 0.5 | ms |
 
 ## Discussion questions
 
@@ -71,6 +73,15 @@ Check your predictions against these only after you have made them.
 2. In Part B, why does convergence take more terms for larger $\theta$? What does that imply for a hardware block that must compute $e^{j\theta}$ for any angle? (Hint: real hardware first reduces the angle to a small range using symmetry.)
 3. In Part E, the resistor value changes the height and sharpness of the resonance peak but not its location. Explain why, using the expression for $Z$.
 4. The notebook's least-squares fit in Part D measures amplitude and phase from two cycles of data. How is this related to the way a *lock-in amplifier* or a radio's I/Q demodulator extracts a phasor from a noisy signal?
+
+<details><summary>Answers to the discussion questions</summary>
+
+1. The *natural response*. The full solution is the steady-state (forced) sinusoid plus a transient $Ae^{-t/\tau}$, and $A$ is whatever makes the total match the initial condition. The capacitor starts uncharged, so at $t = 0$ the transient equals −3.58 V, exactly cancelling the sinusoid's 3.58 V. It decays with the circuit's own time constant, $\tau = RC$ = 1 kΩ × 100 nF = **0.1** ms, and has shrunk below 1% after about $5\tau$ = **0.5** ms, half a cycle at 1 kHz. Phasor analysis describes only what is left after that.
+2. The terms $\theta^n/n!$ grow while $n < \theta$ and only then start to shrink, so the larger the angle, the later the series turns around and the more terms it needs before the tail is small. For large angles the early terms are also huge and alternate in sign, so rounding error grows. Hardware therefore first reduces the angle to a small range using periodicity and symmetry: subtract multiples of $2\pi$, then fold into one octant, $[0, \pi/4]$, by swapping and negating sine and cosine. It then evaluates a short polynomial, a lookup table with interpolation, or an iterative method such as CORDIC (16-11) on that small range only.
+3. For the series RLC circuit, $Z = R + j(\omega L - 1/(\omega C))$. Resonance is where the imaginary part vanishes, $\omega_0 = 1/\sqrt{LC}$, and $R$ appears only in the real part, so it cannot move $\omega_0$. At resonance $\lvert Z\rvert = R$, so $R$ sets the peak current $V/R$. Away from resonance the reactance grows at a rate set by $L$ and $C$; it overwhelms a small $R$ quickly and a large $R$ slowly. That is the sharpness, $Q = \omega_0L/R$.
+4. They are the same operation. Fitting $a\cos\omega t + b\sin\omega t$ by least squares over whole cycles amounts to multiplying the data by $\cos\omega t$ and by $\sin\omega t$ and averaging, because the two are orthogonal over a whole period. The two averages give the phasor's in-phase and quadrature parts. A lock-in amplifier multiplies the signal by a reference cosine and sine and low-pass filters the products. A radio's I/Q demodulator does the same with its local oscillator. Noise at other frequencies averages toward zero, and the longer the averaging, the narrower the effective bandwidth and the cleaner the phasor.
+
+</details>
 
 ## Optional hardware version
 

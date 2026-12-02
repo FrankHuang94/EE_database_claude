@@ -160,4 +160,7 @@ v.check("Lab 25-12.b", v_for(2.0))
 v.check("Lab 25-12.c", be2)
 v.check("Lab 25-12.d", 100 * hi)
 
+# discussion answers
+v.check("Lab 25-12.e", 100 * (1 - math.exp(-0.173 * 6)))
+
 sys.exit(v.finish())

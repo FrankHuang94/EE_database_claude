@@ -33,6 +33,8 @@
 | Lab 25-10.b | stress hours at 150 °C, 0.5 eV | 2.33e3 | h |
 | Lab 25-10.c | simulated over approximate dual-point rate | 0.98 | |
 | Lab 25-10.d | vehicles affected | 0.200 | % |
+| Lab 25-10.e | coverage needed for 99% SPFM with no safe faults | 98.9 | % |
+| Lab 25-10.f | share of the mission covered at 0.5 eV by a 0.7 eV test | 55.1 | % |
 
 The simulated ratio falls slightly below 1 for two reasons, both second order in the rates: a latent fault can only arrive while none has arrived before (the survival factor $e^{-\lambda_Lt}$ is not quite 1 here), and the chance of a dangerous fault during an exposure $w$ is $1 - e^{-\lambda_{DD}w}$, a little less than $\lambda_{DD}w$. The first effect is the larger. With real FIT-level rates the approximation is essentially exact.
 
@@ -42,6 +44,15 @@ The simulated ratio falls slightly below 1 for two reasons, both second order in
 2. In Part 3, what happens to the ratio as the test interval approaches the vehicle life? Why?
 3. Part 2: a supplier qualifies with $E_a$ = 0.7 eV, but the dominant field mechanism has 0.5 eV. What is the consequence?
 4. Part 4: which is easier to improve, the component count or the per-component defect rate, and who controls each?
+
+<details><summary>Answers to the discussion questions</summary>
+
+1. Safe faults are removed from the dangerous total before coverage is applied, so every FIT declared "safe" improves SPFM without any diagnostic hardware. In Example 25-10.4, the 80 FIT of safe faults lower the coverage needed for a 99% SPFM from **98.9**% (if none were safe) to 98.2%. Safe-fault fractions are often engineering judgements rather than measurements. They are the easiest number to make optimistic, so reviewers ask how each was justified: fault injection, analysis showing the fault cannot violate the safety goal, or conservative defaults.
+2. The ratio falls further below 1. The simple estimate $\lambda_L\lambda_{DD}T/2$ assumes both rates are small over the exposure window. Its two neglected terms, the survival factor $e^{-\lambda_Lt}$ and the saturation $1 - e^{-\lambda_{DD}w}$, are both second order in the rates times the window, and the window grows from about 500 h on average with a 1,000 h test interval toward half the vehicle life when the test interval approaches the life. The first-order formula then overstates the dual-point rate by more. With realistic FIT-level rates, the approximation stays good, but the dual-point rate itself grows in proportion to the interval, which is why periodic self-tests matter.
+3. The qualification is too short for the real mechanism. A higher activation energy credits each stress hour with more acceleration, so 0.7 eV gives 1,286 stress hours while the 0.5 eV mechanism needs 2,333 h to cover the same mission. The test exercises only **55.1**% of the mission for the mechanism that actually limits field life. Ask the supplier to justify 0.7 eV for that mechanism, or to extend the stress (or raise the temperature) to cover 0.5 eV.
+4. The per-component defect rate is the more direct lever. Each supplier controls it through screening, test coverage, burn-in, outlier screens (part average testing) and process control, and improvements apply to every vehicle at once. The component count is set by the vehicle architecture, which the carmaker and its Tier-1 suppliers control. It changes slowly (zonal architectures consolidate ECUs), and features keep adding components. Consolidation also helps less than it seems, because a larger, more integrated chip has a higher defect rate per part. In practice, both are pursued; the zero-defect programs of the automotive supply chain focus on the per-component rate.
+
+</details>
 
 ## Optional hardware
 

@@ -214,5 +214,11 @@ def whole_dies(d, s, ox=0.0, oy=0.0):
 
 
 v.check("Lab 01-10.c", whole_dies(300.0, 25.0))
+counts25 = [whole_dies(300.0, 25.0, a, b) for a in np.linspace(0, 25, 26) for b in np.linspace(0, 25, 26)]
+counts10 = [whole_dies(300.0, 10.0, a, b) for a in np.linspace(0, 10, 11) for b in np.linspace(0, 10, 11)]
+v.assert_true("grid-placement ranges match the handout (86-93, 640-657)",
+              (min(counts25), max(counts25), min(counts10), max(counts10)) == (86, 93, 640, 657))
+v.check("Lab 01-10.d", 100 * (max(counts25) - min(counts25)) / dpw(300, 625))
+v.check("Lab 01-10.e", 100 * (max(counts10) - min(counts10)) / dpw(300, 100))
 
 v.finish()

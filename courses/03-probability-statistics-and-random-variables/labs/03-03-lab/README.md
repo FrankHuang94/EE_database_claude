@@ -56,12 +56,32 @@ Chapter sections 3.1–3.9 and Examples 03-03.1 to 03-03.7. As in Labs 03-01 and
 | Lab 03-03.m | standard deviation with clustering | 47.17 | — |
 | Lab 03-03.n | 12-bit SNR at k = 3.924 | 50.43 | dB |
 | Lab 03-03.o | loss against the 12-bit optimum | 12.29 | dB |
+| Lab 03-03.p | class-B efficiency gain for 3 dB lower PAPR | 1.41 | — |
+| Lab 03-03.q | average efficiency with 3 dB lower PAPR | 41.2 | % |
+| Lab 03-03.r | 8-bit SNR at k = 10 | 32.94 | dB |
+| Lab 03-03.s | 8-bit loss against the optimum at k = 10 | 7.66 | dB |
+| Lab 03-03.t | 12-bit SNR at k = 10 | 57.02 | dB |
+| Lab 03-03.u | 12-bit loss against the optimum at k = 10 | 5.70 | dB |
 
 ## Discussion questions
 
 1. In Part 2 the clustered model's standard deviation is more than six times the independent one, with the same mean. A fab reports an average yield of 90% and plans capacity from it. What else should a buyer of wafers ask for, and why?
 2. Part 6 shows DFT spreading lowering PAPR by about 3 dB. In the ideal class-B model of Example 03-03.7, what is that worth in average efficiency? Why might a base station still prefer OFDM in the downlink?
 3. A product manager proposes setting an ADC's full scale "with 20 dB of headroom above the RMS signal" for a noise-like input. Translate that into a loading factor, and use Part 7 to judge it for 8 and 12 bits.
+
+<details><summary>Answers to the discussion questions</summary>
+
+1. The mean says nothing about the spread, and the spread drives capacity planning. Ask for:
+   - the wafer-to-wafer and lot-to-lot distribution of yield (standard deviation, percentiles, the worst lots of the last year);
+   - wafer maps showing edge and spatial clustering;
+   - yield by die size, since large dies suffer more from clusters;
+   - the trend over time and how often excursions happen.
+
+   With clustering, the number of good dies per wafer varies more than six times as much as the independent model predicts (47.17 against 7.141). Planning to the mean leaves you short whenever a bad lot arrives. Plan to a low percentile instead, hold a die bank, and write yield terms (or price adjustments) into the supply contract.
+2. In the ideal class-B model, $\bar\eta \propto 1/\sqrt{x}$, where $x$ is the peak-to-average power ratio used to set $a_{\max}$. A PAPR 3 dB lower multiplies the average efficiency by $10^{3/20}$ = **1.41**, from 29.20% to about **41.2**% (treating the envelope's shape as unchanged, which is only roughly true for DFT-spread signals). That is why phone uplinks use DFT-spread OFDM: the handset's battery life and heat depend on PA efficiency. A base station can still prefer OFDM in the downlink. It has a larger power and cooling budget, it can afford crest-factor reduction and digital predistortion, and OFDM lets it schedule many users flexibly in frequency and combine with MIMO, while keeping the phone's receiver simple.
+3. Twenty decibels of headroom puts full scale at 10 times the RMS value, a loading factor $k = 10$. That is far above the optimum. For 8 bits the formula of Part 7 gives **32.94** dB, **7.66** dB below the optimum of 40.60 dB at $k = 3.924$, which wastes more than a bit of resolution. For 12 bits it gives **57.02** dB, **5.70** dB below the optimum of 62.71 dB. The rule "plenty of headroom" sounds safe, but for a noise-like signal it trades a vanishingly rare clip for a large, permanent loss of SNR. Set the loading near the optimum for the resolution, and leave headroom only for genuine uncertainty in the signal level, such as gain variation or slow fading.
+
+</details>
 
 ## Optional hardware version
 

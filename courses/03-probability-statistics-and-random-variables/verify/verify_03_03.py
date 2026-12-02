@@ -391,4 +391,13 @@ opt12 = minimize_scalar(lambda k: -snr_db(12, k), bounds=(2, 8), method="bounded
 v.check("Lab 03-03.n", snr_db(12, opt8_12))
 v.check("Lab 03-03.o", -opt12.fun - snr_db(12, opt8_12))
 
+# discussion answers
+x_ofdm = math.log(1e4)
+v.check("Lab 03-03.p", efficiency(x_ofdm / 10 ** 0.3) / efficiency(x_ofdm))
+v.check("Lab 03-03.q", efficiency(x_ofdm / 10 ** 0.3))
+v.check("Lab 03-03.r", snr_db(8, 10))
+v.check("Lab 03-03.s", -opt8.fun - snr_db(8, 10))
+v.check("Lab 03-03.t", snr_db(12, 10))
+v.check("Lab 03-03.u", -opt12.fun - snr_db(12, 10))
+
 sys.exit(v.finish())

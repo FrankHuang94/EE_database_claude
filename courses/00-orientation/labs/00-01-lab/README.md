@@ -44,6 +44,13 @@ From the chapter:
 1. Why does capacity grow only logarithmically with SNR but linearly with bandwidth?
 2. A colleague quotes "chip market growth of 90% in 2026". What questions do you ask before using that number?
 
+<details><summary>Answers to the discussion questions</summary>
+
+1. Bandwidth sets how many independent symbols you can send per second: a channel of bandwidth $B$ carries about $2B$ independent real samples per second, so doubling $B$ doubles the symbol rate and, at the same SNR, the capacity. SNR sets how many *distinguishable levels* each symbol can carry. Noise blurs each level by about one noise standard deviation, so the number of levels grows only as the *amplitude* ratio, $\sqrt{1 + \text{SNR}}$, and the bits per level grow as its logarithm. Quadrupling the power doubles the levels and adds just one bit per real sample. That is why the lab's 80 MHz channel at 20 dB (532.7 Mb/s) beats the 20 MHz channel at 40 dB (265.8 Mb/s). One caution: with a *fixed transmit power*, widening the band also widens the noise ($N_0B$), so SNR falls as $B$ grows and capacity approaches a ceiling of $P/(N_0\ln 2)$ rather than growing without limit.
+2. Ask, in order: (a) *Which market?* Total semiconductors, one segment (memory, AI accelerators, HBM) or one company's revenue. (b) *Actual or forecast,* by whom and dated when (WSTS, an analyst, a company's guidance)? (c) *Measured how?* Dollars or units, calendar or fiscal year, nominal or inflation-adjusted. (d) *Against what base?* Growth after a downturn year starts from a depressed base. (e) *Price or volume?* Memory revenue can swing with prices while bits shipped barely move. Then sanity-check: the whole market has never grown anywhere near 90% in a year, so the claim is almost certainly about a segment or a price-driven rebound. Compare it with the dated segment totals in [R-016](../../../../reference/research-log.md#r-016--global-semiconductor-market-wsts--sia) before using it.
+
+</details>
+
 ## Optional hardware version
 
 None needed. If you have a USB power meter (an inexpensive inline USB-C meter), measure how much energy your phone draws during a full charge and compare it with the battery's rated Wh. The difference is charging loss.

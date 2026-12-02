@@ -41,12 +41,21 @@ Chapter sections 3.1 (Riemann sums and their orders), 3.5 (charge, voltage and e
 | Lab 01-05.b | gauge error from offset alone | 1.68 | mAh |
 | Lab 01-05.c | gauge error from gain alone | 1.09 | mAh |
 | Lab 01-05.d | minimum samples per cycle | 3 | — |
+| Lab 01-05.e | offset error as a share of charge at one tenth of the current | 15.4 | % |
 
 ## Discussion questions
 
 1. The offset error grows with time whatever the load, while the gain error grows with the charge used. Which dominates for a device that sleeps most of the time, and what does that imply for the sensor specification?
 2. Why does the trapezoid rule, which SPICE uses by default, sometimes produce small oscillations ("trapezoidal ringing") after a sudden step? (Hint: what does a second-order rule do at a discontinuity? The answer is in [02-10](../../../02-complex-numbers-des-and-linear-algebra/chapters/02-10-numerical-methods.md).)
 3. Real electricity meters sample at kilohertz rates, far above the 3-sample minimum. Give two reasons.
+
+<details><summary>Answers to the discussion questions</summary>
+
+1. The offset dominates for a device that sleeps most of the time. The offset error grows as 10 µA × time whatever the load. The gain error is 1% of the charge actually used, which is small when the device draws little. In this lab the offset already contributes 1.68 mAh against 1.09 mAh from gain. At a tenth of the average current, the offset error would be **15.4**% of the charge used, while the gain error stays at 1%. So a fuel gauge for a mostly sleeping wearable needs a current-sense path with a very low offset, achieved by auto-zeroing or offset calibration. Gain accuracy is secondary, and a datasheet that quotes only percent accuracy is hiding the term that matters.
+2. The trapezoid rule is second-order accurate and does not damp fast components. For a very fast time constant relative to the step size, its per-step amplification factor approaches −1. A sudden step excites exactly such components, so the error flips sign every time step instead of dying away, which appears as a sawtooth "ringing" at half the step rate. Backward Euler or Gear (BDF) methods damp such components strongly, which is why simulators offer them (02-10).
+3. (a) Real loads are not sinusoidal. Switch-mode supplies, LED drivers and motor drives draw currents rich in harmonics. Measuring the true power and the harmonic content needs samples well above twice the highest harmonic of interest; three samples per cycle are exact only for a pure sinusoid at a known frequency. (b) The grid frequency drifts and is not synchronized to the meter's clock, so a sampling scheme that relies on exact phase relationships fails. Fast sampling also lets the meter average out noise and record sags, swells and transients for power-quality reporting.
+
+</details>
 
 ## Optional hardware version
 

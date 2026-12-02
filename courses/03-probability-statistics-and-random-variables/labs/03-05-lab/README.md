@@ -48,12 +48,25 @@ Chapter sections 3.1–3.7 and Examples 03-05.1 to 03-05.7. Every statistical me
 | Lab 03-05.g | expected failures at 150 FIT | 2.691 | — |
 | Lab 03-05.h | probability of zero failures | 0.06784 | — |
 | Lab 03-05.i | coverage of the 90% bound | 0.9322 | — |
+| Lab 03-05.j | t multiplier, 4 degrees of freedom, 95 % | 2.776 | — |
+| Lab 03-05.k | widening against 1.96 | 1.42 | — |
+| Lab 03-05.l | one-sided 95 % lower bound, Cpk 1.40 from 30 parts | 1.08 | — |
+| Lab 03-05.m | one-sided 95 % lower bound, Cpk 1.35 from 125 parts | 1.20 | — |
+| Lab 03-05.n | ratio of 90 % to 60 % bounds with zero failures | 2.51 | — |
 
 ## Discussion questions
 
 1. Part 2 shows a 1.96-multiplier interval covering only 88% at $n = 5$. A characterization report quotes "mean ± 1.96 s/√n" from five parts. How would you restate its claim?
 2. In Part 5, a supplier's 30-part study shows Cpk = 1.40 and a competitor's 125-part study shows 1.35. Which supplier has demonstrated more, and what would you ask each for?
 3. Part 7 shows that discreteness makes Poisson bounds conservative. Why might a vendor prefer to report a 60% bound, and what should a customer do about it?
+
+<details><summary>Answers to the discussion questions</summary>
+
+1. With five parts the multiplier 1.96 gives only about 88% confidence, because $s$ is itself uncertain. Either restate it as an 88% interval, or widen it to 95% with the $t$ multiplier for 4 degrees of freedom, **2.776**, which makes the interval **1.42** times wider. Also point out what the interval is *not*. It brackets the *mean*, not individual parts: a range for parts needs a prediction or tolerance interval, which is much wider. And five parts from one lot say nothing about lot-to-lot variation.
+2. The 125-part study has demonstrated more. Using the standard-error formula of Part 5, $\text{SE} \approx \sqrt{1/(9n) + C_{pk}^2/(2(n - 1))}$, the one-sided 95% lower bounds are about **1.08** for 1.40 from 30 parts and about **1.20** for 1.35 from 125 parts. The second supplier has shown with confidence that its process exceeds 1.2. The first has shown only that it probably exceeds 1.1. Ask both for evidence that the process is stable (control charts) before Cpk means anything, for the raw data and a normality check, and for how the parts were sampled across lots, wafers and time. Ask the first supplier for a larger study.
+3. A 60% bound is lower than a 90% bound on the same data, so the FIT number looks better: with zero failures the 90% bound is **2.51** times the 60% bound ($\ln10/\ln2.5$). Nothing about the parts changes; only the confidence level does. A customer should ask for the bound at the confidence its own reliability model uses (90% or 95% is common), or better, for the raw data: device-hours, failures, stress temperature and the assumed activation energy. Then recompute every vendor's bound the same way before comparing.
+
+</details>
 
 ## Optional hardware version
 
