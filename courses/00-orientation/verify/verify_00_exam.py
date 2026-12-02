@@ -51,4 +51,11 @@ v.check("X00.13d", 40e6 * (math.log2(1 + 2 * s13) - math.log2(1 + s13)) / 1e6)
 v.check("X00.15a", 1511 / 1000)  # R-016: WSTS Spring 2026 forecast, US$ 1,511 B
 v.check("X00.15b", 795.6)  # R-016: WSTS 2025 actual
 v.assert_true("R-016: 1511/795.6 = +89.9 %", round(100 * (1511 / 795.6 - 1), 1) == 89.9)
+# R-016: WSTS Autumn 2026 forecast table (US$ M), read 2 Dec 2026
+SEG26 = {"discrete": 35645, "opto": 47699, "sensors": 21018, "analog": 103757, "micro": 107388, "logic": 464472,
+         "memory": 1023261}
+v.assert_true("Autumn 2026 segments sum to the published 1,803,240 within rounding", abs(sum(SEG26.values()) - 1803240) <= 3)
+v.check("X00.15c", sum(SEG26.values()) / 1e6)
+v.check("X00.15d", 100 * (1803240 / 795640 - 1))
+v.check("X00.15e", 2598558 / 1e6)
 v.finish()

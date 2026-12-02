@@ -50,6 +50,7 @@ Exam: [README.md](README.md). All numbers are recomputed by [verify_00_exam.py](
 - **Right:** WSTS's Spring 2026 forecast did put 2026 sales at about \$1.51 trillion, up 89.9% **[Industry estimate]**.
 - **Misleading:** (1) It is a *forecast* for 2026, not a measured market size; the last full-year actual was \$795.6 B for 2025. (2) "Growing 90% a year" turns one boom year into a rate. The growth is driven largely by memory (+249% forecast), mostly through prices, which are cyclical. (3) A forecast made mid-boom is volatile, and WSTS itself warned its later updates were not new forecasts. (4) There is no date on the claim.
 - **Accurate restatement:** "The semiconductor market was \$796 B in 2025 (WSTS actual); WSTS's June 2026 forecast projected about \$1.5 trillion for 2026, driven mainly by memory prices, a boom-year figure that should not be extrapolated."
+- **Postscript (Dec 2026).** Six months later WSTS's Autumn 2026 forecast raised 2026 to about \$**1.80** trillion, up **126.6**%, and projected about \$**2.60** trillion for 2027 [R-016]. A forecast that moves by almost \$300 B in half a year is exactly why a deck should date its source and label it a forecast.
 
 ## Answer key
 
@@ -83,3 +84,6 @@ Exam: [README.md](README.md). All numbers are recomputed by [verify_00_exam.py](
 | X00.13d | gain from doubled SNR | 39.1 | Mb/s |
 | X00.15a | WSTS 2026 forecast | 1.51 | US$ T |
 | X00.15b | WSTS 2025 actual | 795.6 | US$ B |
+| X00.15c | WSTS Autumn 2026 forecast for 2026 | 1.80 | US$ T |
+| X00.15d | its growth for 2026 | 126.6 | % |
+| X00.15e | WSTS Autumn 2026 forecast for 2027 | 2.60 | US$ T |
