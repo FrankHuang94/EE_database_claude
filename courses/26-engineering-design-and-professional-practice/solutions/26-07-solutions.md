@@ -101,6 +101,14 @@ A model set:
 
 (d) **D**: the headings are codes of ethics, intellectual property and safety [R-655].
 
+### Solution 26-07.14
+
+(a) **C**: the Model Rules allow a seal only on documents "prepared under their responsible charge" and within the licensee's competence (240.15 B.2 and 240.20 D). A review after the fact, however careful, does not make work hers [R-703].
+
+(b) **B**: rule 240.15 A.3 requires licensees to "notify their employer or client and such other authority as may be appropriate when their professional judgment is overruled when the health, safety, or welfare of the public is endangered". Resignation may follow, but it is not what the rule requires; silence violates it [R-703].
+
+(c) **B**: rule 240.15 B.7 forbids compensation "from more than one party for services pertaining to the same project, unless the circumstances are fully disclosed and agreed to in writing by all interested parties", and B.6 requires disclosure of the conflict either way. In practice, accepting would compromise the independence the client is paying for, so declining is the sound choice [R-703].
+
 ---
 
 ## Answer key

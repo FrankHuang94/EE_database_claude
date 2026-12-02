@@ -67,6 +67,10 @@ Chapter: [26-07](../chapters/26-07-engineering-ethics.md) · Worked solutions: [
 
 **FE-style questions.** Choose one answer for each [R-654, R-655, R-658]. (a) Under the NSPE Code, an engineer's paramount obligation is to: (A) the employer; (B) the client; (C) the safety, health and welfare of the public; (D) the profession. (b) In most US states, the usual path to a PE licence is: (A) the FE exam alone; (B) a degree from an EAC/ABET-accredited program, the FE exam, about four years of progressive engineering experience, then the PE exam; (C) eight years of experience with no exams; (D) a master's degree in engineering. (c) A chip's layout is first sold on 1 March 2026 and never registered as a mask work. Protection: (A) lasts ten years from first sale; (B) ends if registration is not applied for within two years of first sale, by 1 March 2028; (C) never starts; (D) runs to 31 December 2036. (d) Which is not one of the three headings of the FE exam's Ethics and Professional Practice area? (A) Codes of ethics; (B) Intellectual property; (C) Safety; (D) Project finance.
 
+### Problem 26-07.14 [A]
+
+**FE-style questions on the NCEES Model Rules.** Choose one answer for each [R-703]. (a) A licensed engineer is asked to seal the power-distribution drawings for a test lab that a contractor prepared without her involvement. Under the Model Rules she should: (A) seal them, since the contractor is reputable; (B) seal them after a one-hour review; (C) decline, because the work was not prepared under her responsible charge; (D) seal them and note the contractor's name. (b) An engineer's employer overrules his objection to a design he believes endangers the public. The Model Rules require him to: (A) resign immediately; (B) notify the employer or client and such other authority as may be appropriate; (C) say nothing, because the employer has decided; (D) publish the design online. (c) A consultant reviewing a chip vendor's reliability data for a client is offered a fee by the vendor for "assistance". Under the Model Rules she: (A) may accept if the amount is small; (B) may accept only if the circumstances are fully disclosed and agreed to in writing by all interested parties; (C) may accept if she declares it on her tax return; (D) may never be paid by anyone but the client under any circumstances.
+
 ---
 
 ## Objective coverage
@@ -74,7 +78,7 @@ Chapter: [26-07](../chapters/26-07-engineering-ethics.md) · Worked solutions: [
 | Objective | Problems |
 |---|---|
 | 1. Codes of ethics | 1, 11 |
-| 2. Licensure and the FE exam | 2, 13 |
+| 2. Licensure and the FE exam | 2, 13, 14 |
 | 3. Quantified safety | 3, 4, 5, 6, 7 |
 | 4. Intellectual property | 9, 10, 12, 13 |
 | 5. Export controls | 8, 12 |

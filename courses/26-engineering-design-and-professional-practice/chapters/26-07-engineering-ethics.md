@@ -75,6 +75,14 @@ In the US, states license professional engineers (PEs). The usual path is a bach
 
 The FE exam's Ethics and Professional Practice area lists "A. Codes of ethics (e.g., professional and technical societies, NCEES Model Law and Model Rules) B. Intellectual property (e.g., copyright, trade secrets, patents, trademarks) C. Safety (e.g., grounding, material safety data, PPE, radiation protection)" [R-655].
 
+**What the NCEES Model Rules require.** The Model Rules are NCEES's template for the conduct rules that state boards adopt; each state's own rules govern, but FE questions draw on the model [R-703]. Their rules of professional conduct are organized by whom the licensee owes:
+
+- **To the public:** the licensee's "first and foremost responsibility is to safeguard the health, safety, and welfare of the public". When professional judgment is overruled in a way that endangers the public, the licensee must notify the employer or client "and such other authority as may be appropriate". A licensee who knows of a violation of the engineering rules or laws must report it to the board.
+- **To employers and clients:** take on only work you are qualified for; seal only documents within your competence and prepared under your *responsible charge*, which the Model Law defines as "direct control and personal supervision" of the work; keep professional information confidential unless the law requires otherwise; accept no gratuities; disclose every known or potential conflict of interest; and accept pay from more than one party on the same project only with full written disclosure and agreement.
+- **To other licensees:** make a reasonable effort to tell another licensee about a material error in their work that may affect public safety.
+
+The seal certifies that the work "was done by the licensee or under the responsible charge of the licensee"; preliminary drawings carry a "PRELIMINARY, NOT FOR CONSTRUCTION" statement instead [R-703]. These rules parallel the NSPE canons of §3.1, but they are enforceable by a licensing board, while a society's code is enforced only by the society.
+
 ### 3.3 Safety, quantified
 
 **Rare per unit, common per fleet.** If each of $N$ units independently suffers a dangerous failure with probability $p$ over some period, the chance that at least one does is
@@ -427,3 +435,4 @@ Problem set: [26-07 problems](../problems/26-07-problems.md) · Worked solutions
 6. US statutes on patents, mask works and trade secrets: [R-658].
 7. US export controls on advanced computing chips: [R-659].
 8. The Pentium FDIV charge: [R-321].
+9. NCEES Model Rules, rules of professional conduct and sealing: [R-703].
