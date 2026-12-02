@@ -63,13 +63,13 @@ The capacity agrees less well across products: **186** GB per GPU here, 180 GB i
 
 ### 3.2 Which rows are dense?
 
-The footnote that defines the Tensor Core rows was read on 20 Nov 2026 as "Dense is one-half sparse spec shown" [R-221]. It did not appear in a reading on 26 Nov [R-690]. NVIDIA's per-GPU table settles the question:
+The footnote that defines the Tensor Core rows reads "Specification in sparse. Dense is one-half sparse spec shown" (read on 20 Nov and again on 2 Dec 2026; it did not render in a reading on 26 Nov) [R-221, R-690]. NVIDIA's per-GPU table agrees:
 
 - **NVFP4** is 10 dense and 20 sparse [R-460]. That matches the rack's 720 and 1,440 divided by 72, so the NVFP4 row shows both.
 - **FP8** is 5 PFLOPS dense per GPU [R-460]. The rack's single 720 PFLOPS divides to 10, so it is the sparse figure.
-- **BF16** is printed as 360 PFLOPS for the rack, 5 per GPU: half the FP8 figure, the same ratio as between the dense FP8 and FP4 rates. By the footnote's rule [R-221] it is sparse too, and the dense rate is **2.5** PFLOPS per GPU. That last figure is our halving; the logged per-GPU table gives no BF16 row.
+- **BF16** is printed as 360 PFLOPS for the rack, 5 per GPU: half the FP8 figure, the same ratio as between the dense FP8 and FP4 rates. By the footnote's rule [R-221, R-690] it is sparse too, and the dense rate is **2.5** PFLOPS per GPU.
 
-Taken as dense, the FP8 and BF16 rows overstate compute **2×**. Comparing them with a competitor's dense figures is the most common error in reading this table [28-02 §9] **[Established for the arithmetic; Contested for the missing footnote]**.
+Taken as dense, the FP8 and BF16 rows overstate compute **2×**. Comparing them with a competitor's dense figures is the most common error in reading this table [28-02 §9] **[Established]**.
 
 ### 3.3 Decomposing "30× inference vs H100"
 

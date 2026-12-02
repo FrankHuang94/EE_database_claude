@@ -241,7 +241,7 @@
 **Marketing vs Reality.**
 
 - *"130 TB/s of NVLink bandwidth"* [R-690]. The sum over 72 GPUs and both directions; one GPU sends at 0.9 TB/s (Example 27-07.1).
-- *"1,440 PFLOPS"* of NVFP4 [R-690]. The higher of two listed FP4 figures, with a footnote whose text the page as read did not show. Compare dense figures at the same precision. AMD lists dense and sparse separately, a factor of two apart [R-692].
+- *"1,440 PFLOPS"* of NVFP4 [R-690]. The higher of two listed FP4 figures; the footnote marks it as the sparse rate, with dense at half. Compare dense figures at the same precision. AMD lists dense and sparse separately, a factor of two apart [R-692].
 - *"More than 24x the compute power of the world's largest supercomputer"* [R-693]. Google's claim of April 2025: 9,216 × 4,614 TFLOP/s is 42.5 EFLOP/s of FP8 peak, and 42.5/1.7 = 25 against El Capitan as Google quoted it. As of Nov 2026 El Capitan is No. 2 at 1.809 EFLOP/s and LineShine No. 1 at 2.198 EFLOP/s [R-038], so the same arithmetic gives 23.5 and 19.3. Either way the denominator is HPL, a double-precision measured benchmark [R-038]. Against El Capitan's mixed-precision HPL-MxP result of 16.680 EFLOP/s [R-055] the ratio is 2.55, and that still sets a peak against a measurement **[Contested]**.
 - *"LLM Inference 30x vs. NVIDIA H100 GPU"* [R-690]. Measured at one operating point: 50 ms between output tokens, 5 s to the first token, 32,768 input and 1,024 output tokens, against H100 servers "scaled over InfiniBand". That is where a 72-GPU NVLink domain helps most. Ask for the whole throughput–interactivity curve.
 - *"1400W typical board power"* [R-692] versus a "TDP" [R-694]. Vendors define power differently (25-08); compare all-in rack and facility power per accelerator.

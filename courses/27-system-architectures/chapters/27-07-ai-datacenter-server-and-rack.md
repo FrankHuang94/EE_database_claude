@@ -70,7 +70,7 @@ A rack-scale system has five parts:
 
 1. **Direction.** NVLink's "1.8 TB/s" per GPU counts both directions (24-06). One GPU can send at 0.9 TB/s while it receives at 0.9 TB/s.
 2. **Precision.** Halving the bits per operand roughly doubles the peak rate: FP4 is about twice FP8, which is twice BF16.
-3. **Sparsity.** With 2:4 structured sparsity, hardware skips two of every four weights and the peak doubles again, for models pruned to that pattern. AMD's MI355X page lists OCP-FP8 at 5 PFLOPs dense and 10.1 PFLOPs "with Structured Sparsity" [R-692]. NVIDIA's GB200 table footnotes its Tensor Core rows and lists NVFP4 as "1,440 | 720 PFLOPS"; the footnote's text did not appear on the page as read [R-690], so dense or sparse must be asked. Our reading **[Contested]**: if the lower NVFP4 figure, 720 PFLOPS, is dense, the 2× rule of item 2 puts dense FP8 near 360 PFLOPS, so the table's single FP8 figure of 720 PFLOPS must include sparsity. Dense FP8 is then about 5 PFLOP/s per GPU and 625 FLOP/byte (Example 27-07.1).
+3. **Sparsity.** With 2:4 structured sparsity, hardware skips two of every four weights and the peak doubles again, for models pruned to that pattern. AMD's MI355X page lists OCP-FP8 at 5 PFLOPs dense and 10.1 PFLOPs "with Structured Sparsity" [R-692]. NVIDIA's GB200 table footnotes its Tensor Core rows and lists NVFP4 as "1,440 | 720 PFLOPS". Its footnotes read "Specification in sparse | dense" for the table and, for every Tensor Core row, "Specification in sparse. Dense is one-half sparse spec shown" [R-690]. So 720 PFLOPS is the dense NVFP4 figure, and the single FP8 figure of 720 PFLOPS includes sparsity: dense FP8 is 360 PFLOPS per rack, 5 PFLOP/s per GPU, and 625 FLOP/byte (Example 27-07.1) **[Established]**.
 
 The figure that matters for most AI work is the **machine balance**: peak compute over memory bandwidth, in FLOP per byte (23-01; the roofline's ridge point, 14-15). A kernel with lower arithmetic intensity than the balance is memory-bound. Example 27-07.1 shows that three rival accelerators, compared at dense FP8 (our reading of NVIDIA's figures), sit at nearly the same balance, about 625 FLOP/byte. HBM sets the bandwidth each can buy (23-05); how much compute to put against it is a design choice, and the three designers made almost the same one.
 
@@ -240,7 +240,7 @@ All parameters below are illustrative assumptions unless a source is cited; §7 
 **Setup.** NVIDIA's GB200 NVL72 table lists, for the whole rack, 72 GPUs, 13.4 TB of HBM3E at 576 TB/s, 130 TB/s of NVLink bandwidth and 720 PFLOPS at FP8 [R-690]. Find per GPU:
 
 - (a) the HBM capacity, (b) its bandwidth, (c) the NVLink bandwidth and (d) the FP8 rate;
-- (e) the machine balance at the listed FP8 rate, and at half of it, the dense rate our reading in §3.1 implies **[Contested]**. Compare with the dense FP8 balance of MI355X (5 PFLOP/s, 8 TB/s) [R-692] and of Ironwood (4,614 TFLOP/s FP8, 7.37 TB/s) [R-693];
+- (e) the machine balance at the listed FP8 rate, and at half of it, the dense rate that NVIDIA's footnote gives (§3.1) [R-690]. Compare with the dense FP8 balance of MI355X (5 PFLOP/s, 8 TB/s) [R-692] and of Ironwood (4,614 TFLOP/s FP8, 7.37 TB/s) [R-693];
 - (f) the bandwidth ratios from HBM to NVLink (0.9 TB/s per direction) and from NVLink to an 800 Gb/s (0.1 TB/s) network port per GPU (assumed), and from HBM to network.
 
 **Solution.**
@@ -251,7 +251,7 @@ All parameters below are illustrative assumptions unless a source is cited; §7 
 
 **Units check.** TB ÷ devices = TB per device; FLOP/s ÷ (bytes/s) = FLOP/byte. ✓
 
-**Sanity check.** Compared at dense FP8, with NVIDIA's figure halved as §3.1 reads it, three designs from three companies land within 0.2% of the same balance. HBM technology sets the bandwidth available per chip (23-05); the compute put against it is each designer's choice, and here the three chose almost alike. The factor-of-two ambiguity in (e) is the difference between memory-bound and compute-bound for a kernel at 1000 FLOP/byte, so "dense or sparse?" is not a pedantic question. Each step down the ladder in (f) costs about a factor of nine, which is why §3.4 places parallelism by communication frequency.
+**Sanity check.** Compared at dense FP8, with NVIDIA's figure halved as its footnote directs (§3.1), three designs from three companies land within 0.2% of the same balance. HBM technology sets the bandwidth available per chip (23-05); the compute put against it is each designer's choice, and here the three chose almost alike. The factor of two in (e) is the difference between memory-bound and compute-bound for a kernel at 1000 FLOP/byte, so "dense or sparse?" is not a pedantic question. Each step down the ladder in (f) costs about a factor of nine, which is why §3.4 places parallelism by communication frequency.
 
 ### Example 27-07.2 · A rack's power budget (tier B)
 
@@ -542,7 +542,7 @@ Customers buy tokens per megawatt and dollars per token, not FLOPS. That shifts 
 **Marketing vs Reality.**
 
 - *"130 TB/s of NVLink bandwidth"* [R-690]. The sum over 72 GPUs and both directions; one GPU sends at 0.9 TB/s (Example 27-07.1).
-- *"1,440 PFLOPS"* of NVFP4 [R-690]. The higher of two listed FP4 figures, with a footnote whose text the page as read did not show. Compare dense figures at the same precision. AMD lists dense and sparse separately, a factor of two apart [R-692].
+- *"1,440 PFLOPS"* of NVFP4 [R-690]. The higher of two listed FP4 figures; the footnote marks it as the sparse rate, with dense at half. Compare dense figures at the same precision. AMD lists dense and sparse separately, a factor of two apart [R-692].
 - *"More than 24x the compute power of the world's largest supercomputer"* [R-693]. Google's claim of April 2025: 9,216 × 4,614 TFLOP/s is 42.5 EFLOP/s of FP8 peak, and 42.5/1.7 = 25 against El Capitan as Google quoted it. As of Nov 2026 El Capitan is No. 2 at 1.809 EFLOP/s and LineShine No. 1 at 2.198 EFLOP/s [R-038], so the same arithmetic gives 23.5 and 19.3. Either way the denominator is HPL, a double-precision measured benchmark [R-038]. Against El Capitan's mixed-precision HPL-MxP result of 16.680 EFLOP/s [R-055] the ratio is 2.55, and that still sets a peak against a measurement **[Contested]**.
 - *"LLM Inference 30x vs. NVIDIA H100 GPU"* [R-690]. Measured at one operating point: 50 ms between output tokens, 5 s to the first token, 32,768 input and 1,024 output tokens, against H100 servers "scaled over InfiniBand". That is where a 72-GPU NVLink domain helps most. Ask for the whole throughput–interactivity curve.
 - *"1400W typical board power"* [R-692] versus a "TDP" [R-694]. Vendors define power differently (25-08); compare all-in rack and facility power per accelerator.
